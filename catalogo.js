@@ -4,23 +4,23 @@
   var LAZER = ['Piscina', 'Deck', 'Churrasqueira', 'Salão de festas', 'Salão de jogos', 'Academia', 'Brinquedoteca', 'Playground'];
   var comodo = function (arq, nome) { return ['assets/tour/' + arq + '.jpg', nome]; };
   var EMPREENDIMENTOS = [
-    { nome: 'Ed. Residencial Vitória', titulo: 'Ed. Residencial Vitória', local: 'Tv. Humaitá · Pedreira, Belém/PA',
+    { cor: '#4E8F86', nome: 'Ed. Residencial Vitória', titulo: 'Ed. Residencial Vitória', local: 'Tv. Humaitá · Pedreira, Belém/PA',
       op: 'alugar', tipo: 'Apartamento', bairro: 'Pedreira', valor: 4800, quartos: 3, vagas: 2,
       link: 'imovel.html', preco: 'R$ 4.800', periodo: '/mês · R$ 56/m²', nota: 'Condomínio e IPTU inclusos',
-      selos: ['Anúncio real', 'Para alugar', 'Apartamento'], nums: [['quarto', '3', 'quartos'], ['suite', '1', 'suíte'], ['banho', '2', 'banheiros'], ['vaga', '2', 'vagas'], ['area', '86', 'm²']],
+      selos: ['Para alugar', 'Apartamento'], nums: [['quarto', '3', 'quartos'], ['suite', '1', 'suíte'], ['banho', '2', 'banheiros'], ['vaga', '2', 'vagas'], ['area', '86', 'm²']],
       lazer: LAZER, mais: [['sol', 'Nascente'], ['andar', 'Andar alto'], ['movel', 'Móveis modulados']],
       imagens: [comodo('sala', 'Sala'), comodo('cozinha', 'Cozinha'), comodo('servico', 'Área de serviço'), comodo('corredor', 'Corredor'),
         comodo('quarto-1', 'Quarto 1'), comodo('banheiro', 'Banheiro'), comodo('quarto-2', 'Quarto 2'), comodo('suite', 'Suíte'),
         comodo('banheiro-suite', 'Banheiro da suíte'), comodo('entrada', 'Entrada'), comodo('varanda', 'Varanda'), comodo('fachada', 'Fachada')] },
-    { nome: 'Torres Cenário', titulo: 'Torres Cenário', local: 'Tv. Djalma Dutra · Telégrafo, Belém/PA',
+    { cor: '#5B7FC7', nome: 'Torres Cenário', titulo: 'Torres Cenário', local: 'Tv. Djalma Dutra · Telégrafo, Belém/PA',
       op: 'alugar', tipo: 'Apartamento', bairro: 'Telégrafo', valor: 5700, quartos: 3, vagas: 2, torre: true, foto: 'assets/cenario/tour/maquete.jpg',
       link: 'cenario.html', preco: 'R$ 5.700', periodo: '/mês · R$ 46/m²', nota: 'Mais condomínio',
-      selos: ['Anúncio real', 'Para alugar', 'Apartamento'], nums: [['quarto', '3', 'quartos'], ['suite', '3', 'suítes'], ['banho', '4', 'banheiros'], ['vaga', '2', 'vagas'], ['area', '125', 'm²']],
+      selos: ['Para alugar', 'Apartamento'], nums: [['quarto', '3', 'quartos'], ['suite', '3', 'suítes'], ['banho', '4', 'banheiros'], ['vaga', '2', 'vagas'], ['area', '125', 'm²']],
       lazer: ['Piscina', 'Espaço gourmet', 'Churrasqueira', 'Salão de festas', 'Salão de jogos', 'Academia', 'Brinquedoteca', 'Playground'], mais: [['sol', 'Nascente'], ['movel', 'Móveis modulados']],
       imagens: [['terraco', 'Terraço'], ['sala', 'Sala'], ['sala-jantar', 'Jantar'], ['cozinha', 'Cozinha'], ['suite-2', 'Suíte 2'], ['banho-2', 'Banheiro 2'], ['suite-1', 'Suíte 1'], ['banho-1', 'Banheiro da suíte 1'], ['lavabo', 'Lavabo'], ['maquete', 'Planta em 3D']].map(function (x) { return ['assets/cenario/tour/' + x[0] + '.jpg', x[1]]; }) },
-    { exemplo: true, nome: 'Empreendimento exemplo 01', andares: 12 },
-    { exemplo: true, nome: 'Empreendimento exemplo 02', andares: 15 },
-    { exemplo: true, nome: 'Empreendimento exemplo 03', andares: 9 }
+    { exemplo: true, cor: '#8B6F9E', nome: 'Empreendimento exemplo 01', andares: 12 },
+    { exemplo: true, cor: '#A8767C', nome: 'Empreendimento exemplo 02', andares: 15 },
+    { exemplo: true, cor: '#A98B66', nome: 'Empreendimento exemplo 03', andares: 9 }
   ];
 
   var raiz = document.getElementById('catalogo');
@@ -55,6 +55,7 @@
     var s = document.createElement('article');
     s.className = 'vitrine' + (e.exemplo ? ' vitrine-exemplo' : '');
     s.setAttribute('aria-labelledby', 'emp-' + n);
+    s.style.setProperty('--acento', e.cor);
     var midia = e.imagens.length
       ? '<div class="visor"><div class="tour-slides"><img class="on" src="' + e.imagens[0][0] + '" alt="' + e.imagens[0][1] + ', em imagem 3D ilustrativa" width="1600" height="900" loading="lazy"><img alt="" width="1600" height="900"></div>' +
         '<span class="visor-tag" aria-live="polite">' + e.imagens[0][1] + ' · imagem 3D ilustrativa</span><button class="visor-pausa" type="button">Pausar</button>' +

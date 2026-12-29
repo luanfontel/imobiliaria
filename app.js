@@ -1,4 +1,4 @@
-/* Fênix Imobiliária · interações do site */
+/* Imobiliária · interações do site */
 (function () {
   'use strict';
 
@@ -53,7 +53,7 @@
       event.preventDefault();
       var status = form.querySelector('[data-form-status]');
       if (!status) return;
-      status.innerHTML = 'Obrigado pelo interesse! Esta é uma versão de demonstração: nenhum dado foi enviado. Para falar com a Fênix agora, acesse <a href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">@meuimovelfenix</a> no Instagram.';
+      status.textContent = 'Este é um site de demonstração: nenhum dado foi enviado.';
       status.classList.add('is-visible');
       status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });

@@ -14,8 +14,8 @@ const LOCAIS={"farmacia":[["Farma e Farma",95,[-95,-12]],["Extrafarma",159,[-62,
 
   var linhas = RUAS.map(function (r) { return r[2].map(function (p) { return pt(p).join(); }).join(' '); });
   var larga = function (t) { return /primary|secondary|tertiary|trunk/.test(t); };
-  var fundo = '<circle cx="' + cx + '" cy="' + cy + '" r="' + 500 * E + '" fill="#DB8421" fill-opacity=".07" stroke="#DB8421" stroke-width="2" stroke-dasharray="6 5"/>';
-  [['#D8CDB8', 10, 6], ['#fff', 7, 3.5]].forEach(function (c) {
+  var fundo = '<circle cx="' + cx + '" cy="' + cy + '" r="' + 500 * E + '" fill="#5B7FC7" fill-opacity=".07" stroke="#5B7FC7" stroke-width="2" stroke-dasharray="6 5"/>';
+  [['#02050D', 10, 6], ['#26344F', 7, 3.5]].forEach(function (c) {
     RUAS.forEach(function (r, i) { fundo += '<polyline points="' + linhas[i] + '" fill="none" stroke="' + c[0] + '" stroke-width="' + (larga(r[1]) ? c[1] : c[2]) + '" stroke-linecap="round"/>'; });
   });
   var feito = {};
@@ -49,7 +49,7 @@ const LOCAIS={"farmacia":[["Farma e Farma",95,[-95,-12]],["Extrafarma",159,[-62,
       else itens += linha(k, '', '<small>' + CAT[k][0] + '</small>' + LOCAIS[k][0][0], LOCAIS[k][0][1]);
     });
     alvo.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa do entorno num raio de 500 metros">' + fundo + pontos +
-      '<g transform="translate(' + cx + ' ' + cy + ')"><circle r="22" fill="#DB8421" opacity=".25"/><path d="M0 0C-3-6-13-12-13-22a13 13 0 1 1 26 0C13-12 3-6 0 0z" fill="#002448" stroke="#fff" stroke-width="2.5"/><circle cy="-22" r="4.5" fill="#DB8421"/></g>' +
+      '<g transform="translate(' + cx + ' ' + cy + ')"><circle r="22" fill="#5B7FC7" opacity=".25"/><path d="M0 0C-3-6-13-12-13-22a13 13 0 1 1 26 0C13-12 3-6 0 0z" fill="#5B7FC7" stroke="#fff" stroke-width="2.5"/><circle cy="-22" r="4.5" fill="#5B7FC7"/></g>' +
       '<text class="predio" x="' + cx + '" y="' + (cy + 19) + '">Torres Cenário</text></svg>';
     lista.innerHTML = itens;
     [].forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === so)); });
@@ -69,7 +69,7 @@ const LOCAIS={"farmacia":[["Farma e Farma",95,[-95,-12]],["Extrafarma",159,[-62,
     return '<button type="button" data-cat="' + k + '" title="' + nome + '" aria-label="' + nome + ': ' + qtd + '" style="--cor:' + cor + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[k] + '</svg><span>' + nome + ' ' + qtd + '</span></button>';
   };
-  chips.innerHTML = botao('', 'Tudo', total, '#002448') + Object.keys(CAT).map(function (k) { return botao(k, CAT[k][0], LOCAIS[k].length, CAT[k][1]); }).join('');
+  chips.innerHTML = botao('', 'Tudo', total, '#AFB8C8') + Object.keys(CAT).map(function (k) { return botao(k, CAT[k][0], LOCAIS[k].length, CAT[k][1]); }).join('');
   chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mostra(b.dataset.cat); });
   mostra('');
 })();
@@ -92,7 +92,7 @@ const LOCAIS={"farmacia":[["Farma e Farma",95,[-95,-12]],["Extrafarma",159,[-62,
 
 /* atendimento: monta a mensagem e abre o WhatsApp. Sem envio a servidor. */
 (function () {
-  var ZAP = ''; /* número real da Fênix, só dígitos com 55 e DDD. Vazio = a confirmar. */
+  var ZAP = ''; /* número da imobiliária, só dígitos com 55 e DDD. Vazio = a confirmar. */
   var form = document.getElementById('visita');
   if (!form) return;
   var aviso = form.querySelector('.visita-aviso');
@@ -103,7 +103,7 @@ const LOCAIS={"farmacia":[["Farma e Farma",95,[-95,-12]],["Extrafarma",159,[-62,
       (quando === 'Outro dia' ? 'outro dia' : quando.toLowerCase()) + ', de ' + form.turno.value.toLowerCase() + '.';
     if (ZAP) { window.open('https://wa.me/' + ZAP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); return; }
     aviso.hidden = false;
-    aviso.innerHTML = '<p><strong>WhatsApp a confirmar.</strong> Fale com a Fênix pelo Instagram <a href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">@meuimovelfenix</a> com a mensagem abaixo.</p><textarea readonly rows="3"></textarea><button type="button">Copiar mensagem</button>';
+    aviso.innerHTML = '<p><strong>Site de demonstração.</strong> Nenhum dado é enviado. Esta é a mensagem que iria para o WhatsApp.</p><textarea readonly rows="3"></textarea><button type="button">Copiar mensagem</button>';
     var campo = aviso.querySelector('textarea'), botao = aviso.querySelector('button');
     campo.value = texto;
     botao.addEventListener('click', function () {
