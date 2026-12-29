@@ -1825,15 +1825,18 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
 .imovel2 .predio-controles { background: none; }
 .imovel2 .predio-controles button { background: rgba(0, 36, 72, .7); }
 
-/* filtros do mapa: só ícone; o escolhido abre o nome */
-.imovel2 .entorno-chips { gap: 5px; }
-.imovel2 .entorno-chips button { justify-content: center; gap: 0; min-width: 34px; height: 34px; padding: 0; border-radius: 18px; }
-.imovel2 .entorno-chips button svg { flex: 0 0 auto; width: 19px; height: 19px; color: var(--cor); }
-.imovel2 .entorno-chips button span { overflow: hidden; max-width: 0; white-space: nowrap; font-size: 12px; transition: max-width .25s ease; }
-.imovel2 .entorno-chips button[aria-pressed="true"] { gap: 6px; padding: 0 12px; border-color: var(--cor); background: var(--cor); color: #fff; }
-.imovel2 .entorno-chips button[aria-pressed="true"] svg { color: #fff; }
-.imovel2 .entorno-chips button[aria-pressed="true"] span { max-width: 170px; }
+/* filtros do mapa e das fotos: só ícone; o escolhido abre o nome */
+.imovel2 .entorno-chips, .imovel2 .fotos-abas { gap: 5px; }
+.imovel2 .entorno-chips button, .imovel2 .fotos-abas button { justify-content: center; gap: 0; min-width: 34px; height: 34px; padding: 0; border-radius: 18px; }
+.imovel2 .entorno-chips button svg, .imovel2 .fotos-abas button svg { flex: 0 0 auto; width: 19px; height: 19px; color: var(--cor); }
+.imovel2 .entorno-chips button span, .imovel2 .fotos-abas button span { overflow: hidden; max-width: 0; white-space: nowrap; font-size: 12px; transition: max-width .25s ease; }
+.imovel2 .entorno-chips button[aria-pressed="true"], .imovel2 .fotos-abas button[aria-pressed="true"] { gap: 6px; padding: 0 12px; border-color: var(--cor); background: var(--cor); color: #fff; }
+.imovel2 .entorno-chips button[aria-pressed="true"] svg, .imovel2 .fotos-abas button[aria-pressed="true"] svg { color: #fff; }
+.imovel2 .entorno-chips button[aria-pressed="true"] span, .imovel2 .fotos-abas button[aria-pressed="true"] span { max-width: 170px; }
 @media (min-width: 1150px) {
   .imovel2 .entorno-chips, .imovel2 .fotos-abas { height: 74px; }
   .imovel2 .entorno-mapa { height: 560px; }
 }
+
+/* topo: voo do drone pelos cômodos */
+.tour-voo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--navy-deep); }

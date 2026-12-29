@@ -26,6 +26,7 @@ input[type=range]{flex:1;accent-color:#DB8421;min-width:60px}
 @media(max-width:700px){#top{top:auto;bottom:146px}#info p{display:none}}
 @media(max-height:420px){#info p,#scenes{display:none}#top{bottom:auto;top:10px}#info{max-width:55vw}#info h1{font-size:15px}}
 body.banner .card{display:none!important}
+body.banner canvas{touch-action:auto}
 </style>
 </head>
 <body>
@@ -201,7 +202,7 @@ const $=id=>document.getElementById(id);
 CENAS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=c[1];b.onclick=()=>{t=c[0]+.01;atualiza()};$('scenes').appendChild(b)});
 function atualiza(){
   let i=CENAS.length-1;while(i>0&&t<CENAS[i][0])i--;
-  if(i!==cenaAtual){cenaAtual=i;$('num').textContent='Cena '+(i+1)+' de '+CENAS.length;$('tit').textContent=CENAS[i][1];$('desc').textContent=CENAS[i][2];
+  if(i!==cenaAtual){cenaAtual=i;if(parent!==window)parent.postMessage({cena:i},location.origin);$('num').textContent='Cena '+(i+1)+' de '+CENAS.length;$('tit').textContent=CENAS[i][1];$('desc').textContent=CENAS[i][2];
     [...$('scenes').children].forEach((b,j)=>b.classList.toggle('on',i===j))}
   $('seek').value=t;const f=s=>'0:'+String(Math.floor(s)).padStart(2,'0');$('time').textContent=f(t)+' / '+f(DUR);
   $('play').textContent=tocando?'Pausar':(t>=DUR?'Rever':'Tocar');
@@ -224,7 +225,9 @@ function tamanho(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/inner
 addEventListener('resize',tamanho);tamanho();
 
 let antes=performance.now();
+let visivel=true;new IntersectionObserver(e=>visivel=e[0].isIntersecting).observe(R.domElement);
 function quadro(agora){
+  if(!visivel){antes=agora;requestAnimationFrame(quadro);return}
   const dt=Math.min(.1,(agora-antes)/1000);antes=agora;
   if(tocando){t+=dt;if(t>=DUR){if(banner)t=0;else{t=DUR;tocando=false}}atualiza()}
   const p=pose(t);

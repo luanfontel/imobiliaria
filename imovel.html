@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="page-imovel ficha3d imovel2">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -52,27 +52,24 @@
     <section class="topo-tour" aria-label="Cômodos do apartamento">
       <div class="vitrine-midia">
         <div class="visor">
-          <div class="tour-slides">
-            <img class="on" src="assets/tour/sala.jpg" width="1600" height="900" alt="Sala, em imagem 3D ilustrativa">
-            <img alt="" width="1600" height="900">
-          </div>
-          <span class="visor-tag" aria-live="polite">Sala · imagem 3D ilustrativa</span>
+          <iframe class="tour-voo" src="tour-3d.html?banner&v=2" title="Tour 3D do apartamento, cômodo por cômodo"></iframe>
+          <span class="visor-tag" aria-live="polite">Varanda · tour 3D ilustrativo</span>
           <button class="visor-pausa" type="button">Pausar</button>
         </div>
         <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
       <div class="lista">
-        <button type="button" data-img="assets/tour/sala.jpg" aria-current="true">Sala</button>
-        <button type="button" data-img="assets/tour/cozinha.jpg">Cozinha</button>
-        <button type="button" data-img="assets/tour/servico.jpg">Área de serviço</button>
-        <button type="button" data-img="assets/tour/corredor.jpg">Corredor</button>
-        <button type="button" data-img="assets/tour/quarto-1.jpg">Quarto 1</button>
-        <button type="button" data-img="assets/tour/banheiro.jpg">Banheiro</button>
-        <button type="button" data-img="assets/tour/quarto-2.jpg">Quarto 2</button>
-        <button type="button" data-img="assets/tour/suite.jpg">Suíte</button>
-        <button type="button" data-img="assets/tour/banheiro-suite.jpg">Banheiro da suíte</button>
-        <button type="button" data-img="assets/tour/entrada.jpg">Entrada</button>
-        <button type="button" data-img="assets/tour/varanda.jpg">Varanda</button>
-        <button type="button" data-img="assets/tour/fachada.jpg">Fachada</button>
+        <button type="button" data-t="0" aria-current="true">Varanda</button>
+        <button type="button" data-t="4">Entrando</button>
+        <button type="button" data-t="7">Sala</button>
+        <button type="button" data-t="13">Cozinha</button>
+        <button type="button" data-t="18">Área de serviço</button>
+        <button type="button" data-t="23">Corredor</button>
+        <button type="button" data-t="26">Quarto 1</button>
+        <button type="button" data-t="31">Banheiro</button>
+        <button type="button" data-t="35">Quarto 2</button>
+        <button type="button" data-t="40">Suíte</button>
+        <button type="button" data-t="45">Banheiro da suíte</button>
+        <button type="button" data-t="50">Saída</button>
       </div>
     </nav>
       </div>
@@ -112,7 +109,7 @@
 
       <section class="bloco" id="galeria" aria-labelledby="galeria-titulo">
         <div class="fotos-topo"><h2 id="galeria-titulo">Imagens do imóvel</h2><a href="#galeria" data-gallery-open="0">Ver todas (18)</a></div>
-        <div class="fotos-abas" role="group" aria-label="Filtrar fotos"><button type="button" data-grupo="">Todas (18)</button><button type="button" data-grupo="apartamento">Apartamento (6)</button><button type="button" data-grupo="lazer">Lazer (10)</button><button type="button" data-grupo="predio">Prédio (2)</button></div>
+        <div class="fotos-abas" role="group" aria-label="Filtrar fotos"><button type="button" data-grupo="" title="Todas" aria-label="Todas: 18 fotos" style="--cor:#002448"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Todas 18</span></button><button type="button" data-grupo="apartamento" title="Apartamento" aria-label="Apartamento: 6 fotos" style="--cor:#A45B0E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6H2zM5 18v2M19 18v2"/></svg><span>Apartamento 6</span></button><button type="button" data-grupo="lazer" title="Lazer" aria-label="Lazer: 10 fotos" style="--cor:#168C8C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5-2 4-2 5 0 2.5-2 4-2 5 0 2.5-2 4-2 5 0 2.5-2 4-2 5 0M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 8h8M8 12h8"/></svg><span>Lazer 10</span></button><button type="button" data-grupo="predio" title="Prédio" aria-label="Prédio: 2 fotos" style="--cor:#2F6DB5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18M10 7h4M10 11h4M10 15h4"/></svg><span>Prédio 2</span></button></div>
         <div class="fotos-grade">
           <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Sala" aria-label="Ampliar foto: Sala"><img loading="lazy" src="assets/fotos/apto-sala.jpg" width="720" height="580" alt="Sala do apartamento"><span>Sala</span></button>
           <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Varanda" aria-label="Ampliar foto: Varanda"><img loading="lazy" src="assets/fotos/apto-varanda.jpg" width="720" height="580" alt="Varanda do apartamento"><span>Varanda</span></button>
@@ -238,30 +235,20 @@
   <script src="perto.js?v=3"></script>
 <script>
 (function(){
-  var imgs=document.querySelectorAll('.tour-slides img'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
+  var quadro=document.querySelector('.tour-voo'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
       pausa=document.querySelector('.visor-pausa'),cap=document.querySelector('.visor-tag'),barra=document.querySelector('.tour-comodos .lista'),
-      atual=0,camada=0,relogio=null,visivel=true,tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function mostra(i){
-    atual=(i+bts.length)%bts.length;
-    var b=bts[atual],novo=imgs[1-camada];
-    bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
+      tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function voo(){return quadro.contentWindow&&quadro.contentWindow.tour}
+  function marca(i){
+    var b=bts[i];bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
     barra.scrollTo({left:b.offsetLeft-barra.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
-    novo.onload=function(){
-      if(bts[atual]!==b)return;
-      novo.alt=b.textContent+', em imagem 3D ilustrativa';imgs[camada].alt='';
-      imgs[camada].classList.remove('on');novo.classList.add('on');camada=1-camada;
-      cap.textContent=b.textContent+' · imagem 3D ilustrativa';
-    };
-    if(novo.getAttribute('src')===b.dataset.img)novo.onload();else novo.src=b.dataset.img;
+    cap.textContent=b.textContent+' · tour 3D ilustrativo';
   }
-  function agenda(){
-    clearInterval(relogio);pausa.textContent=tocando?'Pausar':'Passar sozinho';
-    document.querySelector('.visor').classList.toggle('parado',!tocando);
-    if(tocando&&visivel)relogio=setInterval(function(){mostra(atual+1)},5000);
-  }
-  bts.forEach(function(b,i){b.addEventListener('click',function(){tocando=false;agenda();mostra(i)})});
-  pausa.addEventListener('click',function(){tocando=!tocando;agenda()});
-  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.visor'));
+  function aplica(){pausa.textContent=tocando?'Pausar':'Continuar';if(voo())voo().roda(tocando)}
+  addEventListener('message',function(e){if(e.source===quadro.contentWindow&&e.data&&bts[e.data.cena])marca(e.data.cena)});
+  bts.forEach(function(b,i){b.addEventListener('click',function(){marca(i);if(voo()){voo().vai(+b.dataset.t+.01);tocando=true;aplica()}})});
+  pausa.addEventListener('click',function(){tocando=!tocando;aplica()});
+  quadro.addEventListener('load',aplica);
 })();
 </script>
 </body>
