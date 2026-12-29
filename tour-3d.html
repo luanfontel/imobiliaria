@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour 3D · Ed. Residencial Vitória · Fênix Imobiliária</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#a9cbe8;font-family:system-ui,'Segoe UI',sans-serif;color:#12283F}
+canvas{display:block;touch-action:none}
+.card{position:fixed;background:rgba(255,253,249,.95);border:1px solid #EDE5D8;border-radius:8px;box-shadow:0 6px 20px rgba(0,36,72,.2)}
+#info{top:10px;left:10px;padding:9px 14px;max-width:min(380px,calc(100vw - 20px))}
+#info small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A45B0E;font-weight:700}#info h1{font-size:18px}#info p{font-size:13px;color:#5E6B79}
+#top{top:10px;right:10px;display:flex;gap:6px;padding:5px}
+#bar{left:10px;right:10px;bottom:10px;padding:8px 10px}
+#row{display:flex;align-items:center;gap:10px}
+button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #0C3C6C;border-radius:5px;background:#FFFDF9;padding:6px 10px;color:#0C3C6C}
+button.on{background:#DB8421;border-color:#DB8421;color:#002448;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid #DB8421;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#DB8421;min-width:60px}
+#scenes{display:flex;gap:4px;margin-top:7px;overflow-x:auto;padding-bottom:2px}
+#scenes button{flex:1 0 32px}
+#time{font-size:12px;min-width:78px;text-align:right}
+#err{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:30px;background:#F7F3EC;font-size:17px}
+#aviso{font-size:11px;color:#5E6B79;margin-top:5px;text-align:center}
+@media(max-width:700px){#top{top:auto;bottom:146px}#info p{display:none}}
+@media(max-height:420px){#info p,#scenes{display:none}#top{bottom:auto;top:10px}#info{max-width:55vw}#info h1{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="err">Não foi possível carregar o tour 3D. Verifique a internet e recarregue a página.</div>
+<div id="info" class="card"><small id="num"></small><h1 id="tit"></h1><p id="desc"></p></div>
+<div id="top" class="card"><button id="vDrone" class="on">Voo do drone</button><button id="vMaq">Maquete</button><button id="full">Tela cheia</button></div>
+<div id="bar" class="card">
+  <div id="row"><button id="play">Pausar</button><input id="seek" type="range" min="0" max="55" step="0.05" value="0" aria-label="Posição no voo"><span id="time"></span></div>
+  <div id="scenes"></div>
+  <p id="aviso">Modelo 3D ilustrativo, com medidas estimadas. Confira o imóvel na visita.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(!window.THREE){document.getElementById('err').style.display='grid';throw new Error('three')}
+// Coordenadas da planta: x para a direita, y da entrada (0) para a varanda (9.8). No 3D: x, altura, z=y.
+const H=2.7, CX=4.7, CY=4.9;
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9cbe8);
+const cam=new THREE.PerspectiveCamera(72,1,.06,400);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb3a695,.9));
+const sun=new THREE.DirectionalLight(0xfff1d8,.38);sun.position.set(5,9,7);scene.add(sun);
+const casa=new THREE.Group();casa.position.set(-CX,0,-CY);scene.add(casa);
+
+const mats={};
+function mat(c,o){const k=c+'|'+(o||1);return mats[k]||(mats[k]=new THREE.MeshLambertMaterial({color:c,transparent:!!o&&o<1,opacity:o||1,depthWrite:!(o&&o<1),polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}))}
+const traco=new THREE.LineBasicMaterial({color:0x38323c,transparent:true,opacity:.55});
+function box(x0,x1,h0,h1,y0,y1,c,o){
+  const g=new THREE.BoxGeometry(x1-x0,h1-h0,y1-y0),m=new THREE.Mesh(g,mat(c,o));
+  m.position.set((x0+x1)/2,(h0+h1)/2,(y0+y1)/2);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),traco));
+  casa.add(m);return m;
+}
+function linha(pts,c,o){const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p)));
+  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o||1}));casa.add(l);return l}
+
+// ---------- pisos ----------
+const PAREDE=0xe8e0cf,AZUL=0xeef0ee,MADEIRA=0xa4522e,BRANCO=0xf6f5f0,GRANITO=0x46424a,PEDRA=0xa87a5c,VIDRO=0x9fd0e6;
+[[0,3.4,2.4,8.6,0xd9c8a6],[3.4,7.8,4.6,5.6,0xd9c8a6],[0,4,0,2.4,0xdfcba2],[4,5.3,0,2.4,0xcfd8d0],
+ [3.4,5.3,2.4,4.6,0xc4d6de],[5.3,7.8,2.4,4.6,0xd6c6a0],[3.4,6.3,5.6,8.6,0xd6c6a0],[6.3,9.4,5.6,8.6,0xd6c6a0],[7.8,9.4,3.2,5.6,0xc4d6de],[0,3.4,8.6,9.8,0xc9c6be]]
+.forEach(([a,b,c,d,cor])=>{box(a,b,-.12,0,c,d,cor);
+  for(let x=a+.6;x<b;x+=.6)linha([[x,.004,c],[x,.004,d]],0x8c7f6c,.45);
+  for(let y=c+.6;y<d;y+=.6)linha([[a,.004,y],[b,.004,y]],0x8c7f6c,.45)});
+const teto=box(0,9.4,H,H+.1,0,8.6,0xf2efe6);
+
+// ---------- paredes com aberturas: [de, ate, base, topo] ----------
+function parede(eixo,pos,a,b,vaos=[],cor=PAREDE){
+  const t=.06,seg=(u0,u1,h0,h1)=>{if(u1-u0<.01||h1-h0<.01)return;
+    eixo==='x'?box(u0,u1,h0,h1,pos-t,pos+t,cor):box(pos-t,pos+t,h0,h1,u0,u1,cor)};
+  let u=a;
+  vaos.sort((p,q)=>p[0]-q[0]).forEach(([v0,v1,h0,h1])=>{seg(u,v0,0,H);seg(v0,v1,0,h0);seg(v0,v1,h1,H);u=v1});
+  seg(u,b,0,H);
+}
+const porta=(a,b)=>[a,b,0,2.15], janela=(a,b)=>[a,b,1,2.2];
+parede('x',0,0,5.3,[porta(.12,1.04)],AZUL);
+parede('y',0,0,9.8-1.2);
+parede('x',.79,3.95,5.3,[porta(4.15,4.85)],AZUL);
+parede('y',5.3,0,4.6,[[.86,2.05,1.15,2.3]],AZUL);
+parede('x',2.4,5.3,7.8,[janela(5.9,7.2)]);
+parede('y',7.8,2.4,5.6);
+parede('x',3.2,7.8,9.4,[],AZUL);
+parede('y',9.4,3.2,8.6);
+parede('x',2.4,0,5.3,[porta(.05,1.18),[1.35,3.3,1.06,2.1]]);
+parede('y',3.4,2.4,8.6,[porta(4.64,5.56)]);
+parede('x',4.6,3.4,7.8,[porta(3.7,4.5),porta(5.55,6.35)]);
+parede('x',5.6,3.4,9.4,[porta(4.9,5.7),porta(6.55,7.35),porta(7.95,8.7)]);
+parede('y',6.3,5.6,8.6);
+parede('x',8.6,0,9.4,[[.35,2.95,0,2.4],janela(4.1,5.5),janela(7.2,8.7)]);
+
+// batentes e folhas das portas (abertas)
+function batente(y,a,b){box(a-.05,a,0,2.2,y-.08,y+.08,0x844026);box(b,b+.05,0,2.2,y-.08,y+.08,0x844026);box(a,b,2.15,2.2,y-.08,y+.08,0x844026)}
+[[0,.12,1.04],[4.6,3.7,4.5],[4.6,5.55,6.35],[5.6,4.9,5.7],[5.6,6.55,7.35],[5.6,7.95,8.7]].forEach(p=>batente(...p));
+box(.12,.16,0,2.15,.06,.98,MADEIRA);box(3.7,3.74,0,2.15,3.82,4.54,MADEIRA);box(5.55,5.59,0,2.15,3.82,4.54,MADEIRA);
+box(4.9,4.94,0,2.15,5.66,6.4,MADEIRA);box(6.55,6.59,0,2.15,5.66,6.4,MADEIRA);box(7.95,7.99,0,2.15,4.88,5.54,MADEIRA);
+box(4.155,4.845,0,2.15,.815,.852,MADEIRA);box(4.66,4.79,1.01,1.05,.852,.9,0xc0c4cc);
+// janela pequena da area de servico: comeca no canto da parede da porta
+box(5.29,5.31,1.15,2.3,.86,2.05,VIDRO,.3);[.86,1.435,2.01].forEach(y=>box(5.26,5.34,1.15,2.3,y,y+.04,0xc0c4cc));
+[1.15,2.26].forEach(h=>box(5.26,5.34,h,h+.04,.86,2.05,0xc0c4cc));
+// janelas e película
+[[2.4,5.9,7.2],[8.6,4.1,5.5],[8.6,7.2,8.7]].forEach(([y,a,b])=>{const m=(a+b)/2;
+  box(a,m,1,2.2,y-.01,y+.01,VIDRO,.3);box(m,b,1,2.2,y-.01,y+.01,y>8?0x96283a:VIDRO,y>8?.7:.3);box(m-.02,m+.02,1,2.2,y-.03,y+.03,BRANCO)});
+// porta de correr da varanda
+box(.35,1.65,0,2.4,8.57,8.59,VIDRO,.28);box(.55,1.85,0,2.4,8.63,8.65,VIDRO,.22);
+[.35,1.65,1.85,2.95].forEach(x=>box(x-.03,x+.03,0,2.4,8.55,8.67,0x363840));box(.35,2.95,2.36,2.42,8.55,8.67,0x363840);
+
+// ---------- o que aparece no video ----------
+const PRETO=0x2a282e,ALU=0xb6bcc2;
+box(3.36,3.95,0,H,.06,.85,AZUL);                              // ressalto azulejado
+box(1.75,3.25,.14,.84,.07,.6,BRANCO);                         // gabinete suspenso
+[1.75,2.25].forEach(x=>{box(x+.005,x+.495,.145,.79,.6,.62,BRANCO);box(x+.005,x+.495,.792,.822,.6,.635,ALU)});
+for(let k=0;k<4;k++){const h=.145+k*.17;box(2.755,3.245,h,h+.132,.6,.62,BRANCO);box(2.755,3.245,h+.134,h+.164,.6,.635,ALU)}
+box(1.72,3.28,.84,.9,.06,.66,PRETO);box(1.72,3.28,.9,1,.06,.09,PRETO);box(2,2.55,.9,.905,.17,.53,0xaab0ba);
+box(2.25,2.29,.9,1.3,.1,.14,ALU);box(2.25,2.29,1.27,1.31,.12,.32,ALU);box(1.82,1.93,.9,.935,.18,.26,0xe8c52e);
+box(1.75,2.95,1.55,2.55,.07,.38,BRANCO);linha([[2.35,1.57,.39],[2.35,2.53,.39]],0x28242e);box(1.75,2.95,1.55,1.572,.38,.41,ALU);
+box(1.35,3.3,1,1.06,2.22,2.62,PEDRA);
+box(.06,.1,1.25,1.55,1.6,1.8,0x5a5c66);
+box(4.84,5.24,.76,.87,1.14,1.6,0xffffff);box(5.05,5.1,.46,.76,1.34,1.4,0xf0f0ee);box(5.14,5.24,.96,.99,1.35,1.39,ALU);
+box(4.38,4.68,0,.012,1.1,1.62,0x80848c);[4.75,5].forEach(x=>linha([[x,2.42,.86],[x,2.42,2.2]],0x80848c));
+box(3.3,3.34,.8,2.1,2.75,4.35,0xaecfdd);
+function armario(x0,x1,y0,y1){box(x0,x1,0,2.5,y0,y1,BRANCO);const f=x0<5?x1+.006:x0-.006,m=(y0+y1)/2;
+  linha([[f,.05,m],[f,2.45,m]],0x28242e);[m-.12,m+.12].forEach(y=>box(f-.012,f+.012,.9,1.3,y-.015,y+.015,0x787c82))}
+armario(7.15,7.74,2.7,4.5);armario(3.46,4.02,6.6,8.4);armario(8.78,9.34,6.3,8.3);
+function banheiro(boxx,pia,vaso){
+  box(...boxx,VIDRO,.3);
+  const [x0,x1,y0,y1]=pia;box(x0,x1,.2,.82,y0,y1,BRANCO);box(x0-.02,x1+.02,.82,.89,y0-.02,y1+.02,PEDRA);
+  box(x0+.12,x1-.12,.89,.9,y0+.18,y1-.18,0xffffff);box((x0+x1)/2-.02,(x0+x1)/2+.02,.89,1.1,y0+.05,y0+.09,0x222226);
+  const [vx,vy,lado]=vaso;box(vx-.18,vx+.18,0,.4,vy-.2,vy+.2,0xffffff);box(vx+lado*.18,vx+lado*.3,.35,.82,vy-.22,vy+.22,0xffffff)}
+banheiro([3.46,5.24,0,2,3.25,3.28],[4.72,5.22,3.4,4.2],[3.72,3.72,-1]);
+banheiro([7.86,9.34,0,2,4.0,4.03],[8.82,9.32,4.6,5.45],[9.02,4.32,1]);
+
+// ---------- varanda e fachada ----------
+const iniFora=casa.children.length;
+box(0,3.4,0,1.04,9.77,9.8,0x8cc6bc,.45);box(0,3.4,1.04,1.1,9.74,9.83,0x40444c);
+for(let i=0;i<=4;i++)box(i*.85-.02,i*.85+.02,0,1.08,9.75,9.81,0x50585f);
+for(let x=0;x<=3.41;x+=.2)linha([[x,1.1,9.79],[x,H,9.79]],0x6e7076,.3);
+for(let h=1.3;h<H;h+=.2)linha([[0,h,9.79],[3.4,h,9.79]],0x6e7076,.3);
+box(0,3.4,H,H+.12,8.6,9.8,BRANCO);
+for(let n=-5;n<=3;n++){if(!n)continue;const b=n*(H+.3);
+  box(0,3.4,b-.12,b,8.6,9.8,BRANCO);box(0,3.4,b,b+1.04,9.77,9.8,0x8cc6bc,.45);box(0,3.4,b,b+H,8.4,8.5,0xdcd8cc);
+  box(.35,2.95,b,b+2.4,8.5,8.52,0x566272);box(4.1,5.5,b+1,b+2.2,8.6,8.63,0x566272);box(7.2,8.7,b+1,b+2.2,8.6,8.63,0x96283a)}
+[[-15,-.3],[2.9,18]].forEach(([h0,h1])=>box(3.4,9.4,h0,h1,8.52,8.58,0xf2f1ec));
+box(-1.2,0,-15,14,8.2,8.66,0x7aa66c);box(9.4,10.6,-15,14,8.2,8.66,0x924638);
+box(-60,70,-16,-15.6,-60,70,0xb4a892);
+for(let i=0;i<70;i++){const x=-45+Math.abs(Math.sin(i*12.9))*100,y=18+Math.abs(Math.sin(i*7.3))*48,w=2+Math.abs(Math.sin(i*3.1))*3,
+  h=-13+Math.pow(Math.abs(Math.sin(i*5.7)),6)*30;box(x,x+w,-15.6,h,y,y+w,[0xe6e2da,0xc9b89a,0xb56f52,0xd8d8d6][i%4])}
+
+const fora=casa.children.slice(iniFora).filter(o=>!(o.isMesh&&o.position.y>=0&&o.position.y<1.2&&o.position.z>9.7&&o.position.x<=3.4));
+
+// ---------- o voo: [tempo, x, y, altura, giro, inclinação] | giro 0 = entrada, 90 = direita, 180 = varanda ----------
+const K=[
+ [0,4.6,17,2.4,-14,-1],[4,2.5,11.4,1.85,-1,-5],[5.5,2.3,9.5,1.75,0,-6],[7,2.3,8.0,1.6,0,-6],
+ [9.5,2.0,6.2,1.55,35,-8],[11,1.7,4.6,1.6,40,-8],[13,.8,3.2,1.65,20,-12],
+ [14.5,.65,2.0,1.7,60,-14],[16.5,2.2,1.55,1.7,80,-16],[18,2.8,1.45,1.65,80,-13],[19.5,3.3,1.65,1.7,62,-13],[21,3.5,1.45,1.65,105,-11],
+ [22,1.0,1.7,1.65,240,-8],[23,.65,3.0,1.6,150,-8],[24,2.6,5.1,1.55,90,-6],[25.2,4.4,5.1,1.55,90,-6],
+ [26.2,5.3,5.2,1.65,170,-12],[27.4,5.3,6.3,1.8,195,-15],[28.8,5.3,6.55,1.8,235,-15],[30,5.3,5.2,1.65,250,-12],
+ [31,4.1,5.25,1.7,360,-18],[32.2,4.15,4.3,1.95,338,-30],[33.6,4.15,4.25,1.95,392,-30],[34.4,4.3,5.1,1.65,450,-10],
+ [35.2,5.95,5.05,1.65,370,-12],[36.4,5.75,4.4,1.85,375,-18],[37.8,5.65,4.3,1.85,425,-18],[39,5.95,5.1,1.65,480,-10],
+ [40.2,6.95,5.2,1.65,510,-10],[41.4,6.95,6.25,1.8,500,-15],[42.8,6.9,6.45,1.8,478,-15],[44.2,7.7,6.3,1.7,375,-14],
+ [45.4,8.3,5.35,1.95,350,-28],[46.6,8.35,5.0,1.95,335,-30],[47.6,8.35,5.0,1.95,388,-30],[48.4,8.3,6.0,1.65,300,-10],
+ [49.4,6.95,5.9,1.6,360,-6],[50,6.95,5.1,1.6,270,-6],[51.6,3.6,5.1,1.55,270,-6],[52.4,2.4,4.6,1.6,330,-6],
+ [53.4,.75,2.9,1.6,360,-4],[54.2,.6,1.4,1.6,360,-3],[55,.57,-.9,1.6,360,-3]];
+const CENAS=[
+ [0,'Varanda, por fora','Drone no ar, de frente pra varanda, chegando devagar.'],
+ [4,'Entrando pela varanda','Passa por cima do guarda-corpo e cruza a porta de correr.'],
+ [7,'Sala de estar e jantar','Voo pelo meio da sala, mostrando o espelho e a bancada.'],
+ [13,'Cozinha americana','Contorna a bancada e desliza rente à pia e aos armários.'],
+ [18,'Área de serviço','Olha a janela e o lavatório, gira e volta pela sala.'],
+ [23,'Corredor','Entra no corredor, entre as portas de madeira.'],
+ [26,'Quarto 1','Entra, gira da janela até o armário e sai.'],
+ [31,'Banheiro social','Aproxima da pia, mostra o box e o vaso, recua.'],
+ [35,'Quarto 2','Meia volta mostrando armário e janela.'],
+ [40,'Suíte','Panorâmica do quarto maior, seguindo até o banheiro.'],
+ [45,'Banheiro da suíte','Bancada, vaso e box; sai de volta ao corredor.'],
+ [50,'Porta de saída','Cruza a sala e sai pela porta do apartamento. Fim.']];
+const DUR=55;
+// Catmull-Rom só no giro e na inclinação; posição em linha reta entre os pontos para não atravessar parede
+function pose(t){
+  let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+  const a=K[i],b=K[i+1],u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))),s=u*.6+u*u*(3-2*u)*.4;
+  const L=j=>a[j]+(b[j]-a[j])*s;
+  return {x:L(1),y:L(2),h:L(3),giro:L(4)*Math.PI/180,inc:L(5)*Math.PI/180};
+}
+
+// trajeto e drone (só na maquete)
+const trilha=linha(K.slice(1).map(k=>[k[1],k[3],k[2]]),0xc43028);
+const drone=new THREE.Group();casa.add(drone);
+drone.add(new THREE.Mesh(new THREE.BoxGeometry(.34,.14,.34),mat(0x3c404a)));
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([i,j])=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.03,16),mat(0xc43028));d.position.set(i*.26,.06,j*.26);drone.add(d)});
+
+let t=0,tocando=true,maquete=false,rot=.55,alt=.95,dist=17,arrasto=null,cenaAtual=-1;
+const $=id=>document.getElementById(id);
+CENAS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=c[1];b.onclick=()=>{t=c[0]+.01;atualiza()};$('scenes').appendChild(b)});
+function atualiza(){
+  let i=CENAS.length-1;while(i>0&&t<CENAS[i][0])i--;
+  if(i!==cenaAtual){cenaAtual=i;$('num').textContent='Cena '+(i+1)+' de '+CENAS.length;$('tit').textContent=CENAS[i][1];$('desc').textContent=CENAS[i][2];
+    [...$('scenes').children].forEach((b,j)=>b.classList.toggle('on',i===j))}
+  $('seek').value=t;const f=s=>'0:'+String(Math.floor(s)).padStart(2,'0');$('time').textContent=f(t)+' / '+f(DUR);
+  $('play').textContent=tocando?'Pausar':(t>=DUR?'Rever':'Tocar');
+}
+function alterna(){if(t>=DUR)t=0;tocando=!tocando;atualiza()}
+$('play').onclick=alterna;
+$('seek').oninput=e=>{t=+e.target.value;tocando=false;atualiza()};
+function modo(m){maquete=m;$('vMaq').classList.toggle('on',m);$('vDrone').classList.toggle('on',!m)}
+$('vMaq').onclick=()=>modo(true);$('vDrone').onclick=()=>modo(false);
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();if(document.activeElement.tagName==='BUTTON')document.activeElement.blur();alterna()}
+  if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();const n=Math.max(0,Math.min(CENAS.length-1,cenaAtual+(e.code==='ArrowRight'?1:-1)));t=CENAS[n][0]+.01;atualiza()}});
+const el=R.domElement;
+el.onpointerdown=e=>{arrasto=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};
+el.onpointerup=el.onpointercancel=()=>arrasto=null;
+el.onpointermove=e=>{if(!arrasto||!maquete)return;rot-=(e.clientX-arrasto[0])*.008;alt=Math.max(.2,Math.min(1.5,alt+(e.clientY-arrasto[1])*.006));arrasto=[e.clientX,e.clientY]};
+el.onwheel=e=>{if(maquete)dist=Math.max(7,Math.min(45,dist*(e.deltaY>0?1.1:.9)))};
+function tamanho(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',tamanho);tamanho();
+
+let antes=performance.now();
+function quadro(agora){
+  const dt=Math.min(.1,(agora-antes)/1000);antes=agora;
+  if(tocando){t+=dt;if(t>=DUR){t=DUR;tocando=false}atualiza()}
+  const p=pose(t);
+  teto.visible=!maquete;trilha.visible=drone.visible=maquete;
+  fora.forEach(o=>o.visible=!maquete);
+  if(maquete){
+    drone.position.set(p.x,p.h,p.y);drone.rotation.y=-p.giro;
+    const d=dist*Math.max(1,1.2/cam.aspect);
+    cam.fov=45;cam.position.set(d*Math.cos(alt)*Math.sin(rot),d*Math.sin(alt),d*Math.cos(alt)*Math.cos(rot));cam.lookAt(0,.3,0);
+  }else{
+    cam.fov=cam.aspect<1?94:76;cam.position.set(p.x-CX,p.h,p.y-CY);
+    cam.lookAt(p.x-CX+Math.sin(p.giro)*Math.cos(p.inc),p.h+Math.sin(p.inc),p.y-CY-Math.cos(p.giro)*Math.cos(p.inc));
+  }
+  cam.updateProjectionMatrix();R.render(scene,cam);requestAnimationFrame(quadro);
+}
+atualiza();requestAnimationFrame(quadro);
+window.tour={vai:s=>{t=s;tocando=false;atualiza()},modo,pose};
+</script>
+</body>
+</html>

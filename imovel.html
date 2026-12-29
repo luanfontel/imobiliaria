@@ -59,6 +59,7 @@
         <div class="hero-bottom">
           <span class="hero-photo-cap">Foto 01 de 18 · Fachada</span>
           <div class="hero-actions">
+            <a class="btn btn-primary hero-gallery-btn" href="#tour-3d">Ver em 3D</a>
             <a class="btn btn-primary hero-gallery-btn" href="#galeria" data-gallery-open="0">
               Ver todas as fotos (18)
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -136,6 +137,23 @@
           </div>
           <p class="price-foot">Fênix Imobiliária · CRECI/PA J-871<br>Telefone/WhatsApp (91) 00000-0000 · <em>a confirmar</em></p>
         </aside>
+      </div>
+    </section>
+
+    <!-- TOUR 3D -->
+    <section class="section section--paper section--bordered tour-section" id="tour-3d" aria-labelledby="tour-titulo">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Tour 3D</p>
+            <h2 id="tour-titulo">Voe por dentro do apartamento</h2>
+          </div>
+        </div>
+        <div class="tour-frame">
+          <img src="assets/fotos/tour-3d-capa.jpg" width="1600" height="900" alt="Sala do apartamento em modelo 3D ilustrativo" loading="lazy">
+          <button class="btn btn-primary" type="button" data-tour="tour-3d.html">Iniciar tour 3D</button>
+        </div>
+        <p class="tour-note">Modelo 3D ilustrativo feito a partir do vídeo do imóvel. Medidas e acabamentos são estimados; confira na visita. <a href="tour-3d.html" target="_blank" rel="noopener">Abrir em tela cheia</a></p>
       </div>
     </section>
 
@@ -788,5 +806,11 @@
   </div>
 
   <script src="app.js"></script>
+<script>
+document.querySelector('[data-tour]').addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src=this.dataset.tour;f.title='Tour 3D do Ed. Residencial Vitória';f.allow='fullscreen';
+  this.parentNode.replaceChildren(f);
+});
+</script>
 </body>
 </html>
