@@ -7,7 +7,7 @@ const LOCAIS={"farmacia":[["Drogasil",93,[81,45]],["Drogasil (2ª loja)",169,[-1
   if (!box) return;
   var CAT = { farmacia: ['Farmácias', '#D64545'], mercado: ['Supermercados', '#2E8B57'], padaria: ['Padarias', '#B7791F'], escola: ['Escolas', '#2F6DB5'],
     academia: ['Academias', '#7B4FC9'], salao: ['Salões de beleza', '#D0488A'], clinica: ['Clínicas', '#168C8C'], comer: ['Restaurantes', '#C2571A'] };
-  var W = 500, H = 480, E = (W / 2 - 12) / 505, cx = W / 2, cy = H / 2;
+  var W = 500, H = 780, E = (W / 2 - 12) / 505, cx = W / 2, cy = H / 2;
   var pt = function (p) { return [cx + p[0] * E, cy + p[1] * E]; };
   var total = Object.keys(LOCAIS).reduce(function (n, k) { return n + LOCAIS[k].length; }, 0);
   var chips = box.querySelector('.entorno-chips'), alvo = box.querySelector('.entorno-mapa'), lista = box.querySelector('.entorno-lista');
@@ -54,9 +54,22 @@ const LOCAIS={"farmacia":[["Drogasil",93,[81,45]],["Drogasil (2ª loja)",169,[-1
     lista.innerHTML = itens;
     [].forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === so)); });
   }
-  chips.innerHTML = '<button type="button" data-cat="">Tudo (' + total + ')</button>' + Object.keys(CAT).map(function (k) {
-    return '<button type="button" data-cat="' + k + '"><i style="background:' + CAT[k][1] + '"></i>' + CAT[k][0] + ' ' + LOCAIS[k].length + '</button>';
-  }).join('');
+  var ICONE = {
+    '': '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+    farmacia: '<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"/>',
+    mercado: '<path d="M3 4h2l2.5 11h10L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    padaria: '<path d="M6 11a4 4 0 0 1 0-6h12a4 4 0 0 1 0 6v8H6zM10 9l1 2M14 9l1 2"/>',
+    escola: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
+    academia: '<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',
+    salao: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
+    clinica: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    comer: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3"/>'
+  };
+  var botao = function (k, nome, qtd, cor) {
+    return '<button type="button" data-cat="' + k + '" title="' + nome + '" aria-label="' + nome + ': ' + qtd + '" style="--cor:' + cor + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[k] + '</svg><span>' + nome + ' ' + qtd + '</span></button>';
+  };
+  chips.innerHTML = botao('', 'Tudo', total, '#002448') + Object.keys(CAT).map(function (k) { return botao(k, CAT[k][0], LOCAIS[k].length, CAT[k][1]); }).join('');
   chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mostra(b.dataset.cat); });
   mostra('');
 })();
