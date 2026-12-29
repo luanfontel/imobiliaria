@@ -1810,3 +1810,13 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
   .imovel2 .entorno-lista li { flex: 1; max-height: 56px; }
   .imovel2 #entorno .nota { margin-top: auto; }
 }
+
+/* bloco do prédio sem título e sem botão: o 3D sobe e o lazer fica embaixo das informações */
+.imovel2 .bloco-predio .ficha { flex: none; }
+.imovel2 .bloco-predio .predio3d { flex: 1; height: auto; min-height: 440px; }
+.imovel2 .bloco-predio h2.ficha-lz { margin: 0 0 8px; padding-top: 12px; border-top: 1px solid var(--sand); font-size: 16px; }
+.imovel2 .bloco-predio .ficha-mais { margin-bottom: 12px; }
+.imovel2 .bloco-predio .lz-itens { grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
+.imovel2 .bloco-predio .lz-itens li { gap: 7px; padding: 7px 8px; font-size: 12px; }
+.imovel2 .bloco-predio .lz-itens svg { width: 19px; height: 19px; }
+@media (max-width: 759px) { .imovel2 .bloco-predio .predio3d { flex: none; height: 520px; } }
