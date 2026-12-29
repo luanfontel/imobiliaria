@@ -143,8 +143,9 @@
   var DIST = 128, OLHO = 6, ALTO = TOPO + 9;
   function desenha() {
     /* a borda de baixo do quadro fica acima do térreo; a sobra, se houver, vira céu */
-    var baixo = Math.atan2(0 - OLHO, DIST - 20), cima = Math.atan2(TOPO + 10 - OLHO, DIST - 14);
-    var vert = (cima - baixo) * 1.03, horiz = 2 * Math.atan(12.5 / (DIST - 10));
+    /* sem a base: a borda de baixo do quadro fica no 9º andar */
+    var baixo = Math.atan2(BASE + 9 * PD - OLHO, DIST - 12), cima = Math.atan2(TOPO + 7 - OLHO, DIST - 12);
+    var vert = (cima - baixo) * 1.03, horiz = 2 * Math.atan(10.5 / (DIST - 10));
     var abre = Math.max(vert, 2 * Math.atan(Math.tan(horiz / 2) / cam.aspect)), meio = baixo + abre / 2;
     cam.fov = abre * 180 / Math.PI;
     cam.updateProjectionMatrix();

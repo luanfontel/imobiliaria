@@ -12,6 +12,12 @@
       imagens: [comodo('sala', 'Sala'), comodo('cozinha', 'Cozinha'), comodo('servico', 'Área de serviço'), comodo('corredor', 'Corredor'),
         comodo('quarto-1', 'Quarto 1'), comodo('banheiro', 'Banheiro'), comodo('quarto-2', 'Quarto 2'), comodo('suite', 'Suíte'),
         comodo('banheiro-suite', 'Banheiro da suíte'), comodo('entrada', 'Entrada'), comodo('varanda', 'Varanda'), comodo('fachada', 'Fachada')] },
+    { nome: 'Torres Cenário', titulo: 'Torres Cenário', local: 'Tv. Djalma Dutra · Telégrafo, Belém/PA',
+      op: 'alugar', tipo: 'Apartamento', bairro: 'Telégrafo', valor: 5700, quartos: 3, vagas: 2, torre: true, foto: 'assets/cenario/tour/maquete.jpg',
+      link: 'cenario.html', preco: 'R$ 5.700', periodo: '/mês · R$ 46/m²', nota: 'Mais condomínio',
+      selos: ['Anúncio real', 'Para alugar', 'Apartamento'], nums: [['quarto', '3', 'quartos'], ['suite', '3', 'suítes'], ['banho', '4', 'banheiros'], ['vaga', '2', 'vagas'], ['area', '125', 'm²']],
+      lazer: ['Piscina', 'Espaço gourmet', 'Churrasqueira', 'Salão de festas', 'Salão de jogos', 'Academia', 'Brinquedoteca', 'Playground'], mais: [['sol', 'Nascente'], ['movel', 'Móveis modulados']],
+      imagens: [['terraco', 'Terraço'], ['sala', 'Sala'], ['sala-jantar', 'Jantar'], ['cozinha', 'Cozinha'], ['suite-2', 'Suíte 2'], ['banho-2', 'Banheiro 2'], ['suite-1', 'Suíte 1'], ['banho-1', 'Banheiro da suíte 1'], ['lavabo', 'Lavabo'], ['maquete', 'Planta em 3D']].map(function (x) { return ['assets/cenario/tour/' + x[0] + '.jpg', x[1]]; }) },
     { exemplo: true, nome: 'Empreendimento exemplo 01', andares: 12 },
     { exemplo: true, nome: 'Empreendimento exemplo 02', andares: 15 },
     { exemplo: true, nome: 'Empreendimento exemplo 03', andares: 9 }
@@ -34,6 +40,7 @@
     'Academia': P('<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>'),
     'Brinquedoteca': P('<rect x="3" y="12" width="8" height="8"/><rect x="13" y="12" width="8" height="8"/><path d="M12 3l4 7H8z"/>'),
     'Playground': P('<path d="M4 21L9 7M9 7v14M9 7h4c3 8 4 12 8 12"/><circle cx="9" cy="4" r="1.5"/>'),
+    'Espaço gourmet': P('<path d="M4 3v7a2 2 0 0 0 4 0V3M6 3v18M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>'),
     sol: P('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
     andar: P('<path d="M6 21V3h12v18M3 21h18M10 7h4M10 11h4M10 15h4"/>'),
     movel: P('<path d="M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1M17 20v1"/>'),
@@ -56,8 +63,8 @@
         e.imagens.map(function (c, i) { return '<button type="button"' + (i ? '' : ' aria-current="true"') + '>' + c[1] + '</button>'; }).join('') + '</div></nav>'
       : '<div class="visor visor-vazio"><p><strong>Fotos e tour em breve</strong>Espaço para o vídeo e as imagens do empreendimento.</p></div>';
     s.innerHTML = '<div class="vitrine-midia">' + midia + '</div>' +
-      '<div class="predio3d" role="img" aria-label="' + (e.exemplo ? 'Volume 3D de exemplo' : 'Modelo 3D ilustrativo do ' + e.nome) + '"' + (e.exemplo ? ' data-modelo="exemplo" data-andares="' + e.andares + '"' : '') + '>' +
-        (e.exemplo ? '' : '<img class="predio-foto" src="assets/fotos/fachada.jpg" alt="" loading="lazy">') +
+      '<div class="predio3d' + (e.torre ? ' torres3d' : '') + '" role="img" aria-label="' + (e.exemplo ? 'Volume 3D de exemplo' : 'Modelo 3D ilustrativo do ' + e.nome) + '"' + (e.exemplo ? ' data-modelo="exemplo" data-andares="' + e.andares + '"' : '') + '>' +
+        (e.exemplo ? '' : '<img class="predio-foto" src="' + (e.foto || 'assets/fotos/fachada.jpg') + '" alt="" loading="lazy">') +
         '<div class="predio-controles"><button type="button" data-girar="-1" aria-label="Girar para a esquerda">‹</button><span>' + (e.exemplo ? 'volume de exemplo' : 'girar 360°') + '</span><button type="button" data-girar="1" aria-label="Girar para a direita">›</button></div></div>' +
       '<div class="ficha"><p class="ficha-selos">' + e.selos.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>' +
         '<h3 class="ficha-nome" id="emp-' + n + '">' + e.titulo + '</h3><p class="ficha-end">' + I.pin + e.local + '</p>' +

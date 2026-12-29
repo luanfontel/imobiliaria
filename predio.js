@@ -195,5 +195,5 @@
   var perto = new IntersectionObserver(function (itens) {
     itens.forEach(function (i) { if (i.isIntersecting) { perto.unobserve(i.target); monta(i.target); } });
   }, { rootMargin: '300px' });
-  document.querySelectorAll('.predio3d').forEach(function (el) { perto.observe(el); });
+  document.querySelectorAll('.predio3d:not(.torres3d)').forEach(function (el) { perto.observe(el); });
 })();
