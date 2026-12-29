@@ -52,24 +52,27 @@
     <section class="topo-tour" aria-label="Cômodos do apartamento">
       <div class="vitrine-midia">
         <div class="visor">
-          <iframe class="tour-voo" src="tour-3d.html?banner&v=2" title="Tour 3D do apartamento, cômodo por cômodo"></iframe>
-          <span class="visor-tag" aria-live="polite">Varanda · tour 3D ilustrativo</span>
+          <div class="tour-slides">
+            <img class="on" src="assets/tour/varanda.jpg" width="1600" height="900" alt="Varanda, em imagem 3D ilustrativa">
+            <img alt="" width="1600" height="900">
+          </div>
+          <span class="visor-tag" aria-live="polite">Varanda · imagem 3D ilustrativa</span>
           <button class="visor-pausa" type="button">Pausar</button>
         </div>
         <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
       <div class="lista">
-        <button type="button" data-t="0" aria-current="true">Varanda</button>
-        <button type="button" data-t="4">Entrando</button>
-        <button type="button" data-t="7">Sala</button>
-        <button type="button" data-t="13">Cozinha</button>
-        <button type="button" data-t="18">Área de serviço</button>
-        <button type="button" data-t="23">Corredor</button>
-        <button type="button" data-t="26">Quarto 1</button>
-        <button type="button" data-t="31">Banheiro</button>
-        <button type="button" data-t="35">Quarto 2</button>
-        <button type="button" data-t="40">Suíte</button>
-        <button type="button" data-t="45">Banheiro da suíte</button>
-        <button type="button" data-t="50">Saída</button>
+        <button type="button" data-img="assets/tour/varanda.jpg" aria-current="true">Varanda</button>
+        <button type="button" data-img="assets/tour/sala.jpg">Sala</button>
+        <button type="button" data-img="assets/tour/cozinha.jpg">Cozinha</button>
+        <button type="button" data-img="assets/tour/servico.jpg">Área de serviço</button>
+        <button type="button" data-img="assets/tour/corredor.jpg">Corredor</button>
+        <button type="button" data-img="assets/tour/quarto-1.jpg">Quarto 1</button>
+        <button type="button" data-img="assets/tour/banheiro.jpg">Banheiro</button>
+        <button type="button" data-img="assets/tour/quarto-2.jpg">Quarto 2</button>
+        <button type="button" data-img="assets/tour/suite.jpg">Suíte</button>
+        <button type="button" data-img="assets/tour/banheiro-suite.jpg">Banheiro da suíte</button>
+        <button type="button" data-img="assets/tour/entrada.jpg">Entrada</button>
+        <button type="button" data-img="assets/tour/fachada.jpg">Fachada</button>
       </div>
     </nav>
       </div>
@@ -235,20 +238,30 @@
   <script src="perto.js?v=3"></script>
 <script>
 (function(){
-  var quadro=document.querySelector('.tour-voo'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
+  var imgs=document.querySelectorAll('.tour-slides img'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
       pausa=document.querySelector('.visor-pausa'),cap=document.querySelector('.visor-tag'),barra=document.querySelector('.tour-comodos .lista'),
-      tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function voo(){return quadro.contentWindow&&quadro.contentWindow.tour}
-  function marca(i){
-    var b=bts[i];bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
+      atual=0,camada=0,relogio=null,visivel=true,tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostra(i){
+    atual=(i+bts.length)%bts.length;
+    var b=bts[atual],novo=imgs[1-camada];
+    bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
     barra.scrollTo({left:b.offsetLeft-barra.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
-    cap.textContent=b.textContent+' · tour 3D ilustrativo';
+    novo.onload=function(){
+      if(bts[atual]!==b)return;
+      novo.alt=b.textContent+', em imagem 3D ilustrativa';imgs[camada].alt='';
+      imgs[camada].classList.remove('on');novo.classList.add('on');camada=1-camada;
+      cap.textContent=b.textContent+' · imagem 3D ilustrativa';
+    };
+    if(novo.getAttribute('src')===b.dataset.img)novo.onload();else novo.src=b.dataset.img;
   }
-  function aplica(){pausa.textContent=tocando?'Pausar':'Continuar';if(voo())voo().roda(tocando)}
-  addEventListener('message',function(e){if(e.source===quadro.contentWindow&&e.data&&bts[e.data.cena])marca(e.data.cena)});
-  bts.forEach(function(b,i){b.addEventListener('click',function(){marca(i);if(voo()){voo().vai(+b.dataset.t+.01);tocando=true;aplica()}})});
-  pausa.addEventListener('click',function(){tocando=!tocando;aplica()});
-  quadro.addEventListener('load',aplica);
+  function agenda(){
+    clearInterval(relogio);pausa.textContent=tocando?'Pausar':'Passar sozinho';
+    document.querySelector('.visor').classList.toggle('parado',!tocando);
+    if(tocando&&visivel)relogio=setInterval(function(){mostra(atual+1)},5000);
+  }
+  bts.forEach(function(b,i){b.addEventListener('click',function(){tocando=false;agenda();mostra(i)})});
+  pausa.addEventListener('click',function(){tocando=!tocando;agenda()});
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.visor'));
 })();
 </script>
 </body>
