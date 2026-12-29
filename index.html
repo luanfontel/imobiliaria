@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="page-home ficha3d">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -48,88 +48,40 @@
   </header>
 
   <main id="conteudo">
-    <!-- CATÁLOGO DE EMPREENDIMENTOS (dados em catalogo.js) -->
-    <div class="catalogo" id="catalogo">
-      <noscript><p class="catalogo-semjs"><a href="imovel.html">Ed. Residencial Vitória: ver o imóvel</a></p></noscript>
-    </div>
-
-    <!-- HERO + BUSCA -->
-    <section class="home-hero" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <img src="assets/fotos/piscina-1.jpg" width="1080" height="1080" alt="Piscina e área de lazer do condomínio (imagem ilustrativa)">
-      </div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow eyebrow--light">Fênix Imobiliária · Belém/PA</p>
-          <h1 id="hero-title">Descomplicando <em>bons negócios.</em></h1>
-          <p class="hero-lead">Curadoria de imóveis de alto padrão para comprar ou alugar em Belém, com atendimento próximo do primeiro contato à entrega das chaves.</p>
-          <ul class="hero-meta" aria-label="Informações da imobiliária">
-            <li>CRECI/PA J-871</li>
-            <li>@meuimovelfenix</li>
-            <li>Belém/PA</li>
-          </ul>
-        </div>
+    <!-- BANNER -->
+    <section class="banner" aria-labelledby="hero-title">
+      <img src="assets/fotos/piscina-1.jpg" width="1080" height="1080" alt="Piscina e área de lazer do condomínio (imagem ilustrativa)">
+      <div class="faixa-central">
+        <h1 id="hero-title">Descomplicando<br>bons negócios.</h1>
+        <p>Imóveis para comprar e alugar em Belém/PA</p>
       </div>
     </section>
 
-    <div class="search-bridge">
-      <div class="container">
-        <form class="search-panel" action="busca.html" method="get" aria-label="Buscar imóveis">
-          <div class="search-field">
-            <span class="f-label" id="home-op-label">Operação</span>
-            <div class="seg" role="radiogroup" aria-labelledby="home-op-label">
-              <label><input type="radio" name="operacao" value="comprar"><span>Comprar</span></label>
-              <label><input type="radio" name="operacao" value="alugar" checked><span>Alugar</span></label>
-            </div>
-          </div>
-          <div class="search-field">
-            <label class="f-label" for="home-tipo">Tipo de imóvel</label>
-            <div class="select-wrap">
-              <select class="select" id="home-tipo" name="tipo">
-                <option value="">Todos os tipos</option>
-                <option>Apartamento</option>
-                <option>Casa</option>
-                <option>Cobertura</option>
-                <option>Comercial</option>
-              </select>
-            </div>
-          </div>
-          <div class="search-field">
-            <label class="f-label" for="home-bairro">Bairro</label>
-            <div class="select-wrap">
-              <select class="select" id="home-bairro" name="bairro">
-                <option value="">Todos os bairros</option>
-                <option>Umarizal</option>
-                <option>Nazaré</option>
-                <option>Batista Campos</option>
-                <option>Reduto</option>
-                <option>Pedreira</option>
-                <option>Marco</option>
-              </select>
-            </div>
-          </div>
-          <div class="search-field">
-            <label class="f-label" for="home-faixa">Faixa de preço</label>
-            <div class="select-wrap">
-              <select class="select" id="home-faixa" name="faixa">
-                <option value="">Qualquer faixa</option>
-                <option>Até R$ 5 mil</option>
-                <option>R$ 5 mil a R$ 10 mil</option>
-                <option>R$ 10 mil a R$ 500 mil</option>
-                <option>R$ 500 mil a R$ 1 mi</option>
-                <option>Acima de R$ 1 mi</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" type="submit">
-            Buscar imóveis
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
+    <!-- FILTRO DO FEED (catalogo.js) -->
+    <form class="filtro faixa-central" id="filtro" aria-label="Filtrar imóveis">
+      <div class="filtro-op" role="radiogroup" aria-label="Operação">
+        <label><input type="radio" name="op" value="comprar"><span>Comprar</span></label>
+        <label><input type="radio" name="op" value="alugar" checked><span>Alugar</span></label>
       </div>
-    </div>
+        <label class="campo"><span>Tipo</span><select id="f-tipo" name="tipo"><option value="">Todos</option><option value="Apartamento">Apartamento</option><option value="Casa">Casa</option><option value="Cobertura">Cobertura</option><option value="Comercial">Comercial</option></select></label>
+        <label class="campo"><span>Bairro</span><select id="f-bairro" name="bairro"><option value="">Todos</option><option value="Umarizal">Umarizal</option><option value="Nazaré">Nazaré</option><option value="Batista Campos">Batista Campos</option><option value="Reduto">Reduto</option><option value="Pedreira">Pedreira</option><option value="Marco">Marco</option></select></label>
+        <label class="campo"><span>Valor do aluguel</span><select id="f-valor" name="valor"><option value="">Qualquer</option></select></label>
+        <label class="campo"><span>Quartos</span><select id="f-quartos" name="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
+        <label class="campo"><span>Vagas</span><select id="f-vagas" name="vagas"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></label>
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
 
-
+    <!-- FEED DE EMPREENDIMENTOS (dados em catalogo.js) -->
+    <section class="faixa-central feed" id="feed" aria-labelledby="feed-titulo">
+      <div class="feed-topo">
+        <h2 id="feed-titulo" aria-live="polite">Imóveis para alugar</h2>
+        <label>Ordenar por <select id="f-ordem"><option value="1">menor preço</option><option value="-1">maior preço</option></select></label>
+      </div>
+      <div class="catalogo" id="catalogo">
+        <noscript><p class="catalogo-semjs"><a href="imovel.html">Ed. Residencial Vitória: ver o imóvel</a></p></noscript>
+      </div>
+      <p class="feed-vazio" id="feed-vazio" hidden>Nenhum imóvel com esses filtros. <button type="button" id="limpar">Limpar filtros</button></p>
+    </section>
 
     <!-- BAIRROS -->
     <section class="section" id="bairros" aria-labelledby="bairros-titulo">
@@ -381,8 +333,8 @@
   </footer>
 
   <script src="app.js"></script>
-  <script src="catalogo.js?v=1"></script>
+  <script src="catalogo.js?v=2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="predio.js?v=2"></script>
+  <script src="predio.js?v=3"></script>
 </body>
 </html>

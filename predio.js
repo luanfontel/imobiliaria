@@ -155,9 +155,11 @@
   var angulo = 0.55, girando = !matchMedia('(prefers-reduced-motion: reduce)').matches, visivel = true, pedido = 0, antes = 0;
   var DIST = 62, OLHO = 2.5, ALTO = TOPO + 8;
   function desenha() {
-    var baixo = Math.atan2(-OLHO - 0.5, DIST - 17), cima = Math.atan2(ALTO - OLHO, DIST - 6), meio = (baixo + cima) / 2;
-    var vert = (cima - baixo) * 1.04, horiz = 2 * Math.atan(14.5 / (DIST - 9));
-    cam.fov = Math.max(vert, 2 * Math.atan(Math.tan(horiz / 2) / cam.aspect)) * 180 / Math.PI;
+    /* a borda de baixo do quadro fica acima do térreo; a sobra, se houver, vira céu */
+    var baixo = Math.atan2(BASE + 2.5 - OLHO, DIST - 12), cima = Math.atan2(TOPO + 5 - OLHO, DIST - 6);
+    var vert = (cima - baixo) * 1.03, horiz = 2 * Math.atan(9.6 / (DIST - 8));
+    var abre = Math.max(vert, 2 * Math.atan(Math.tan(horiz / 2) / cam.aspect)), meio = baixo + abre / 2;
+    cam.fov = abre * 180 / Math.PI;
     cam.updateProjectionMatrix();
     cam.position.set(Math.sin(angulo) * DIST, OLHO, Math.cos(angulo) * DIST);
     cam.lookAt(0, OLHO + Math.tan(meio) * DIST, 0);
