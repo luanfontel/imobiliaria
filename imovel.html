@@ -50,6 +50,7 @@
     <!-- HERO -->
     <section class="property-hero" aria-label="Foto principal do imóvel">
       <img src="assets/fotos/fachada.jpg" width="1080" height="1080" alt="Fachada do Ed. Residencial Vitória, na Tv. Humaitá, Pedreira, Belém/PA">
+      <iframe class="hero-tour" src="tour-3d.html?banner" title="Tour 3D ilustrativo do apartamento" tabindex="-1"></iframe>
       <div class="container property-hero-inner">
         <div class="hero-badges">
           <span class="chip-accent"><span class="dot"></span>Anúncio real</span>
@@ -59,6 +60,7 @@
         <div class="hero-bottom">
           <span class="hero-photo-cap">Foto 01 de 18 · Fachada</span>
           <div class="hero-actions">
+            <button class="btn btn-primary hero-tour-pause" type="button" hidden>Pausar tour</button>
             <a class="btn btn-primary hero-gallery-btn" href="#tour-3d">Ver em 3D</a>
             <a class="btn btn-primary hero-gallery-btn" href="#galeria" data-gallery-open="0">
               Ver todas as fotos (18)
@@ -807,6 +809,18 @@
 
   <script src="app.js"></script>
 <script>
+(function(){
+  var f=document.querySelector('.hero-tour'),b=document.querySelector('.hero-tour-pause'),cap=document.querySelector('.hero-photo-cap');
+  var querTocar=!matchMedia('(prefers-reduced-motion: reduce)').matches,visivel=true,tour=null;
+  function aplica(){if(!tour)return;tour.roda(querTocar&&visivel);b.textContent=querTocar?'Pausar tour':'Tocar tour'}
+  function liga(){
+    var t=f.contentWindow&&f.contentWindow.tour;if(tour||!t)return;tour=t;
+    f.classList.add('pronto');b.hidden=false;cap.textContent='Tour 3D ilustrativo · medidas estimadas';aplica();
+  }
+  f.addEventListener('load',liga);liga();
+  b.addEventListener('click',function(){querTocar=!querTocar;aplica()});
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;aplica()}).observe(f);
+})();
 document.querySelector('[data-tour]').addEventListener('click',function(){
   var f=document.createElement('iframe');f.src=this.dataset.tour;f.title='Tour 3D do Ed. Residencial Vitória';f.allow='fullscreen';
   this.parentNode.replaceChildren(f);

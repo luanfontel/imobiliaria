@@ -25,6 +25,7 @@ input[type=range]{flex:1;accent-color:#DB8421;min-width:60px}
 #aviso{font-size:11px;color:#5E6B79;margin-top:5px;text-align:center}
 @media(max-width:700px){#top{top:auto;bottom:146px}#info p{display:none}}
 @media(max-height:420px){#info p,#scenes{display:none}#top{bottom:auto;top:10px}#info{max-width:55vw}#info h1{font-size:15px}}
+body.banner .card{display:none!important}
 </style>
 </head>
 <body>
@@ -194,6 +195,7 @@ const drone=new THREE.Group();casa.add(drone);
 drone.add(new THREE.Mesh(new THREE.BoxGeometry(.34,.14,.34),mat(0x3c404a)));
 [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([i,j])=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.03,16),mat(0xc43028));d.position.set(i*.26,.06,j*.26);drone.add(d)});
 
+const banner=new URLSearchParams(location.search).has('banner');document.body.classList.toggle('banner',banner);
 let t=0,tocando=true,maquete=false,rot=.55,alt=.95,dist=17,arrasto=null,cenaAtual=-1;
 const $=id=>document.getElementById(id);
 CENAS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=c[1];b.onclick=()=>{t=c[0]+.01;atualiza()};$('scenes').appendChild(b)});
@@ -224,7 +226,7 @@ addEventListener('resize',tamanho);tamanho();
 let antes=performance.now();
 function quadro(agora){
   const dt=Math.min(.1,(agora-antes)/1000);antes=agora;
-  if(tocando){t+=dt;if(t>=DUR){t=DUR;tocando=false}atualiza()}
+  if(tocando){t+=dt;if(t>=DUR){if(banner)t=0;else{t=DUR;tocando=false}}atualiza()}
   const p=pose(t);
   teto.visible=!maquete;trilha.visible=drone.visible=maquete;
   fora.forEach(o=>o.visible=!maquete);
@@ -233,13 +235,13 @@ function quadro(agora){
     const d=dist*Math.max(1,1.2/cam.aspect);
     cam.fov=45;cam.position.set(d*Math.cos(alt)*Math.sin(rot),d*Math.sin(alt),d*Math.cos(alt)*Math.cos(rot));cam.lookAt(0,.3,0);
   }else{
-    cam.fov=cam.aspect<1?94:76;cam.position.set(p.x-CX,p.h,p.y-CY);
+    cam.fov=cam.aspect<1?94:Math.min(76,2*Math.atan(1.2/cam.aspect)*180/Math.PI);cam.position.set(p.x-CX,p.h,p.y-CY);
     cam.lookAt(p.x-CX+Math.sin(p.giro)*Math.cos(p.inc),p.h+Math.sin(p.inc),p.y-CY-Math.cos(p.giro)*Math.cos(p.inc));
   }
   cam.updateProjectionMatrix();R.render(scene,cam);requestAnimationFrame(quadro);
 }
 atualiza();requestAnimationFrame(quadro);
-window.tour={vai:s=>{t=s;tocando=false;atualiza()},modo,pose};
+window.tour={vai:s=>{t=s;tocando=false;atualiza()},modo,pose,roda:v=>{tocando=v;atualiza()}};
 </script>
 </body>
 </html>
