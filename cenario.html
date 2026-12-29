@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torres Cenário · Fênix Imobiliária</title>
+  <meta name="description" content="Apartamento de 125 m² com 3 suítes nas Torres Cenário, Telégrafo, Belém.">
+  <link rel="icon" href="assets/logo-fenix.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body class="page-imovel ficha3d imovel2">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Fênix Imobiliária — Início">
+        <img class="brand-logo" src="assets/logo-fenix.jpg" width="52" height="52" alt="Logotipo Fênix Imobiliária">
+        <span class="brand-text">
+          <strong>Fênix Imobiliária</strong>
+          <small>CRECI/PA J-871 · Belém/PA</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="busca.html">Comprar</a>
+        <a href="busca.html" aria-current="page">Alugar</a>
+        <a href="index.html#bairros">Bairros</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="anunciar.html">Anunciar seu imóvel</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-instagram" href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.9" r="1" fill="currentColor"/></svg>
+          @meuimovelfenix
+        </a>
+        <a class="btn btn-primary btn-sm" href="anunciar.html">Anunciar seu imóvel</a>
+        <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- TOPO: cômodos em 3D -->
+    <section class="topo-tour" aria-label="Cômodos do apartamento">
+      <div class="vitrine-midia">
+        <div class="visor">
+          <div class="tour-slides">
+            <img class="on" src="assets/cenario/tour/terraco.jpg" width="1280" height="720" alt="Terraço, em imagem 3D ilustrativa">
+            <img alt="" width="1280" height="720">
+          </div>
+          <span class="visor-tag" aria-live="polite">Terraço · imagem 3D ilustrativa</span>
+          <button class="visor-pausa" type="button">Pausar</button>
+        </div>
+        <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
+      <div class="lista">
+        <button type="button" data-img="assets/cenario/tour/terraco.jpg" aria-current="true">Terraço</button>
+        <button type="button" data-img="assets/cenario/tour/sala.jpg">Sala</button>
+        <button type="button" data-img="assets/cenario/tour/sala-jantar.jpg">Jantar</button>
+        <button type="button" data-img="assets/cenario/tour/cozinha.jpg">Cozinha</button>
+        <button type="button" data-img="assets/cenario/tour/suite-2.jpg">Suíte 2</button>
+        <button type="button" data-img="assets/cenario/tour/banho-2.jpg">Banheiro 2</button>
+        <button type="button" data-img="assets/cenario/tour/suite-1.jpg">Suíte 1</button>
+        <button type="button" data-img="assets/cenario/tour/banho-1.jpg">Banheiro da suíte 1</button>
+        <button type="button" data-img="assets/cenario/tour/lavabo.jpg">Lavabo</button>
+        <button type="button" data-img="assets/cenario/tour/maquete.jpg">Planta em 3D</button>
+      </div>
+    </nav>
+      </div>
+    </section>
+
+    <!-- ENTORNO · PRÉDIO · FOTOS -->
+    <div class="tres">
+      <section class="bloco" id="entorno" aria-labelledby="entorno-titulo">
+        <h2 id="entorno-titulo">Ao redor das Torres</h2>
+        <div class="entorno-chips" role="group" aria-label="Filtrar locais"></div>
+        <div class="entorno-mapa"></div>
+        <ul class="entorno-lista" aria-live="polite"></ul>
+        <p class="nota">Distâncias em linha reta · locais consultados no Google Maps em 29/12/2026 · Ruas © OpenStreetMap</p>
+        <noscript><p>Ative o JavaScript para ver o mapa.</p></noscript>
+      </section>
+
+      <section class="bloco bloco-predio" aria-labelledby="imovel-titulo">
+      <div class="predio3d torres3d" role="img" aria-label="Modelo 3D ilustrativo de uma das Torres Cenário">
+        <img class="predio-foto" src="assets/cenario/tour/maquete.jpg" alt="" loading="lazy">
+        <div class="predio-controles">
+          <button type="button" data-girar="-1" aria-label="Girar o prédio para a esquerda">‹</button>
+          <button type="button" data-girar="1" aria-label="Girar o prédio para a direita">›</button>
+        </div>
+      </div>
+        <div class="ficha">
+          <p class="ficha-selos"><span>Para alugar</span><span>Apartamento</span></p>
+          <h1 id="imovel-titulo">Torres Cenário: 3 suítes</h1>
+          <p class="ficha-end">Tv. Djalma Dutra, 381 · Telégrafo, Belém/PA</p>
+          <p class="ficha-preco"><strong>R$ 5.700</strong> /mês</p>
+          <p class="ficha-inc">Mais condomínio</p>
+          <ul class="lz-nums"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h3M4 14h3M9 4v3M14 4v3"/></svg><b>125 m²</b>área</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg><b>3</b>quartos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 21l1-2M17 21l-1-2"/></svg><b>3</b>suítes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a7 7 0 0 0 14 0M5 10h14M12 17v4M8 21h8"/></svg><b>4</b>banheiros</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M3 12h18M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><b>2</b>vagas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><b>Sol</b>nascente</li></ul>
+          <p class="ficha-mais">Móveis modulados</p>
+          <h2 class="ficha-lz">Lazer e serviços</h2>
+          <ul class="lz-itens"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2.5-2 4-2 5 0 2.5-2 4-2 5 0 2.5-2 4-2 5 0 2.5-2 4-2 5 0M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 8h8M8 12h8"/></svg>Piscina</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 8 0 0 1 9 8H3a9 8 0 0 1 9-8zM12 11v10M7 21h10"/></svg>Deck</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16a8 6 0 0 1-16 0zM8 15l-2 6M16 15l2 6M9 3c-1 2 1 2 0 4M14 3c-1 2 1 2 0 4"/></svg>Churrasqueira</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-13 8 8zM14 4c2 0 1 3 3 3M19 11l2-1M12 3v2M20 16h.01"/></svg>Salão de festas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></svg>Salão de jogos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg>Academia</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="8" height="8"/><rect x="13" y="12" width="8" height="8"/><path d="M12 3l4 7H8z"/></svg>Brinquedoteca</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L9 7M9 7v14M9 7h4c3 8 4 12 8 12"/><circle cx="9" cy="4" r="1.5"/></svg>Playground</li></ul>
+        </div>
+      </section>
+
+      <section class="bloco" id="galeria" aria-labelledby="galeria-titulo">
+        <div class="fotos-topo"><h2 id="galeria-titulo">Imagens em 3D</h2><a href="#galeria" data-gallery-open="0">Ver todas (11)</a></div>
+        <div class="fotos-abas" role="group" aria-label="Filtrar fotos"><button type="button" data-grupo="" title="Todas" aria-label="Todas: 11 imagens" style="--cor:#002448"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Todas 11</span></button><button type="button" data-grupo="apartamento" title="Cômodos" aria-label="Cômodos: 6 imagens" style="--cor:#A45B0E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6H2zM5 18v2M19 18v2"/></svg><span>Cômodos 6</span></button><button type="button" data-grupo="banheiro" title="Banheiros" aria-label="Banheiros: 3 imagens" style="--cor:#168C8C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V5a2 2 0 0 1 4 0"/></svg><span>Banheiros 3</span></button><button type="button" data-grupo="planta" title="Planta" aria-label="Planta: 2 imagens" style="--cor:#2F6DB5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 11h9M12 3v18M16 11h5"/></svg><span>Planta 2</span></button></div>
+        <div class="fotos-grade">
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Terraço" aria-label="Ampliar imagem: Terraço"><img loading="lazy" src="assets/cenario/tour/terraco.jpg" width="1280" height="720" alt="Terraço, em imagem 3D ilustrativa"><span>Terraço</span></button>
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Sala" aria-label="Ampliar imagem: Sala"><img loading="lazy" src="assets/cenario/tour/sala.jpg" width="1280" height="720" alt="Sala, em imagem 3D ilustrativa"><span>Sala</span></button>
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Jantar" aria-label="Ampliar imagem: Jantar"><img loading="lazy" src="assets/cenario/tour/sala-jantar.jpg" width="1280" height="720" alt="Jantar, em imagem 3D ilustrativa"><span>Jantar</span></button>
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Cozinha" aria-label="Ampliar imagem: Cozinha"><img loading="lazy" src="assets/cenario/tour/cozinha.jpg" width="1280" height="720" alt="Cozinha, em imagem 3D ilustrativa"><span>Cozinha</span></button>
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Suíte 2" aria-label="Ampliar imagem: Suíte 2"><img loading="lazy" src="assets/cenario/tour/suite-2.jpg" width="1280" height="720" alt="Suíte 2, em imagem 3D ilustrativa"><span>Suíte 2</span></button>
+          <button class="gallery-item" type="button" data-grupo="apartamento" data-title="Suíte 1" aria-label="Ampliar imagem: Suíte 1"><img loading="lazy" src="assets/cenario/tour/suite-1.jpg" width="1280" height="720" alt="Suíte 1, em imagem 3D ilustrativa"><span>Suíte 1</span></button>
+          <button class="gallery-item" type="button" data-grupo="banheiro" data-title="Banheiro 2" aria-label="Ampliar imagem: Banheiro 2"><img loading="lazy" src="assets/cenario/tour/banho-2.jpg" width="1280" height="720" alt="Banheiro 2, em imagem 3D ilustrativa"><span>Banheiro 2</span></button>
+          <button class="gallery-item" type="button" data-grupo="banheiro" data-title="Banheiro da suíte 1" aria-label="Ampliar imagem: Banheiro da suíte 1"><img loading="lazy" src="assets/cenario/tour/banho-1.jpg" width="1280" height="720" alt="Banheiro da suíte 1, em imagem 3D ilustrativa"><span>Banheiro da suíte 1</span></button>
+          <button class="gallery-item" type="button" data-grupo="banheiro" data-title="Lavabo" aria-label="Ampliar imagem: Lavabo"><img loading="lazy" src="assets/cenario/tour/lavabo.jpg" width="1280" height="720" alt="Lavabo, em imagem 3D ilustrativa"><span>Lavabo</span></button>
+          <button class="gallery-item" type="button" data-grupo="planta" data-title="Planta em 3D" aria-label="Ampliar imagem: Planta em 3D"><img loading="lazy" src="assets/cenario/tour/maquete.jpg" width="1280" height="720" alt="Planta em 3D, em imagem 3D ilustrativa"><span>Planta em 3D</span></button>
+          <button class="gallery-item" type="button" data-grupo="planta" data-title="Planta vista de cima" aria-label="Ampliar imagem: Planta vista de cima"><img loading="lazy" src="assets/cenario/tour/topo.jpg" width="1280" height="848" alt="Planta vista de cima, em imagem 3D ilustrativa"><span>Planta vista de cima</span></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ATENDIMENTO -->
+    <section class="faixa bloco" id="atendimento" aria-label="Agendar visita">
+      <form class="visita" id="visita">
+        <fieldset><legend>1. Quando você quer visitar?</legend>
+          <div class="pilulas"><label><input type="radio" name="quando" value="Hoje"><span>Hoje</span></label><label><input type="radio" name="quando" value="Amanhã"><span>Amanhã</span></label><label><input type="radio" name="quando" value="Sábado" checked><span>Sábado</span></label><label><input type="radio" name="quando" value="Outro dia"><span>Outro dia</span></label></div>
+          <div class="pilulas"><label><input type="radio" name="turno" value="Manhã" checked><span>Manhã</span></label><label><input type="radio" name="turno" value="Tarde"><span>Tarde</span></label></div>
+        </fieldset>
+        <label class="visita-nome"><span>2. Como te chamamos?</span><input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+        <button class="btn btn-zap" type="submit">Confirmar no WhatsApp</button>
+        <div class="visita-aviso" role="status" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Fênix Imobiliária — Início">
+            <img class="brand-logo" src="assets/logo-fenix.jpg" width="56" height="56" alt="Logotipo Fênix Imobiliária">
+            <span class="brand-text">
+              <strong>Fênix Imobiliária</strong>
+              <small>CRECI/PA J-871 · Belém/PA</small>
+            </span>
+          </a>
+          <p>Descomplicando bons negócios. Curadoria de imóveis de alto padrão para comprar ou alugar em Belém/PA.</p>
+          <a class="footer-social" href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.9" r="1" fill="currentColor"/></svg>
+            Instagram · @meuimovelfenix
+          </a>
+        </div>
+        <div class="footer-col">
+          <h3>Navegar</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="busca.html">Buscar imóveis</a></li>
+            <li><a href="imovel.html">Ed. Residencial Vitória</a></li>
+            <li><a href="cenario.html">Torres Cenário</a></li>
+            <li><a href="anunciar.html">Anunciar seu imóvel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Bairros em Belém</h3>
+          <ul class="footer-links-2">
+            <li><a href="busca.html?bairro=umarizal">Umarizal</a></li>
+            <li><a href="busca.html?bairro=nazare">Nazaré</a></li>
+            <li><a href="busca.html?bairro=batista-campos">Batista Campos</a></li>
+            <li><a href="busca.html?bairro=reduto">Reduto</a></li>
+            <li><a href="busca.html?bairro=pedreira">Pedreira</a></li>
+            <li><a href="busca.html?bairro=marco">Marco</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <ul class="footer-contact">
+            <li>
+              <span>Telefone / WhatsApp</span>
+              <span class="footer-value"><strong>(91) 00000-0000</strong> <span class="tag-confirm tag-confirm--light">a confirmar</span></span>
+            </li>
+            <li><span>E-mail</span><strong>a confirmar</strong></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">@meuimovelfenix ↗</a></li>
+            <li><span>Registro</span><strong>CRECI/PA J-871</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Fênix Imobiliária · Belém/PA · CRECI/PA J-871</span>
+      <span>Descomplicando bons negócios.</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX DA GALERIA -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de imagens do imóvel" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span class="lightbox-count" data-lb-count>01 / 11</span>
+        <button class="lightbox-close" type="button" data-lb-close aria-label="Fechar galeria">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" type="button" data-lb-prev aria-label="Foto anterior">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lightbox-frame"><img data-lb-img src="assets/cenario/tour/maquete.jpg" alt=""></div>
+        <button class="lightbox-nav next" type="button" data-lb-next aria-label="Próxima foto">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-bottom">
+        <p class="lightbox-caption" data-lb-caption>Terraço</p>
+        <span class="lightbox-hint">Use as setas do teclado · Esc para fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="torres.js?v=1"></script>
+  <script src="perto-cenario.js?v=1"></script>
+<script>
+(function(){
+  var imgs=document.querySelectorAll('.tour-slides img'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
+      pausa=document.querySelector('.visor-pausa'),cap=document.querySelector('.visor-tag'),barra=document.querySelector('.tour-comodos .lista'),
+      atual=0,camada=0,relogio=null,visivel=true,tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostra(i){
+    atual=(i+bts.length)%bts.length;
+    var b=bts[atual],novo=imgs[1-camada];
+    bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
+    barra.scrollTo({left:b.offsetLeft-barra.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
+    novo.onload=function(){
+      if(bts[atual]!==b)return;
+      novo.alt=b.textContent+', em imagem 3D ilustrativa';imgs[camada].alt='';
+      imgs[camada].classList.remove('on');novo.classList.add('on');camada=1-camada;
+      cap.textContent=b.textContent+' · imagem 3D ilustrativa';
+    };
+    if(novo.getAttribute('src')===b.dataset.img)novo.onload();else novo.src=b.dataset.img;
+  }
+  function agenda(){
+    clearInterval(relogio);pausa.textContent=tocando?'Pausar':'Passar sozinho';
+    document.querySelector('.visor').classList.toggle('parado',!tocando);
+    if(tocando&&visivel)relogio=setInterval(function(){mostra(atual+1)},5000);
+  }
+  bts.forEach(function(b,i){b.addEventListener('click',function(){tocando=false;agenda();mostra(i)})});
+  pausa.addEventListener('click',function(){tocando=!tocando;agenda()});
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.visor'));
+})();
+</script>
+</body>
+</html>
