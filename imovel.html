@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="page-imovel">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -48,9 +48,11 @@
 
   <main id="conteudo">
     <!-- HERO -->
-    <section class="property-hero" aria-label="Foto principal do imóvel">
-      <img src="assets/fotos/fachada.jpg" width="1080" height="1080" alt="Fachada do Ed. Residencial Vitória, na Tv. Humaitá, Pedreira, Belém/PA">
-      <iframe class="hero-tour" src="tour-3d.html?banner&v=2" title="Tour 3D ilustrativo do apartamento" tabindex="-1"></iframe>
+    <section class="property-hero tem-3d" aria-label="Foto principal do imóvel">
+      <div class="tour-slides">
+        <img class="on" src="assets/tour/sala.jpg" width="1600" height="900" alt="Sala, em imagem 3D ilustrativa">
+        <img alt="" width="1600" height="900">
+      </div>
       <div class="container property-hero-inner">
         <div class="hero-badges">
           <span class="chip-accent"><span class="dot"></span>Anúncio real</span>
@@ -58,10 +60,9 @@
           <span class="chip-light">Apartamento</span>
         </div>
         <div class="hero-bottom">
-          <span class="hero-photo-cap">Foto 01 de 18 · Fachada</span>
+          <span class="hero-photo-cap" aria-live="polite">Sala · imagem 3D ilustrativa</span>
           <div class="hero-actions">
-            <button class="btn btn-primary hero-tour-pause" type="button" hidden>Pausar tour</button>
-            <a class="btn btn-primary hero-gallery-btn" href="#tour-3d">Ver em 3D</a>
+            <button class="btn btn-primary hero-tour-pause" type="button">Pausar</button>
             <a class="btn btn-primary hero-gallery-btn" href="#galeria" data-gallery-open="0">
               Ver todas as fotos (18)
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -70,6 +71,23 @@
         </div>
       </div>
     </section>
+
+    <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
+      <div class="container">
+        <button type="button" data-img="assets/tour/sala.jpg" aria-current="true">Sala</button>
+        <button type="button" data-img="assets/tour/cozinha.jpg">Cozinha</button>
+        <button type="button" data-img="assets/tour/servico.jpg">Área de serviço</button>
+        <button type="button" data-img="assets/tour/corredor.jpg">Corredor</button>
+        <button type="button" data-img="assets/tour/quarto-1.jpg">Quarto 1</button>
+        <button type="button" data-img="assets/tour/banheiro.jpg">Banheiro</button>
+        <button type="button" data-img="assets/tour/quarto-2.jpg">Quarto 2</button>
+        <button type="button" data-img="assets/tour/suite.jpg">Suíte</button>
+        <button type="button" data-img="assets/tour/banheiro-suite.jpg">Banheiro da suíte</button>
+        <button type="button" data-img="assets/tour/entrada.jpg">Entrada</button>
+        <button type="button" data-img="assets/tour/varanda.jpg">Varanda</button>
+        <button type="button" data-img="assets/tour/fachada.jpg">Fachada</button>
+      </div>
+    </nav>
 
     <!-- BREADCRUMB -->
     <div class="crumbs-bar">
@@ -139,23 +157,6 @@
           </div>
           <p class="price-foot">Fênix Imobiliária · CRECI/PA J-871<br>Telefone/WhatsApp (91) 00000-0000 · <em>a confirmar</em></p>
         </aside>
-      </div>
-    </section>
-
-    <!-- TOUR 3D -->
-    <section class="section section--paper section--bordered tour-section" id="tour-3d" aria-labelledby="tour-titulo">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Tour 3D</p>
-            <h2 id="tour-titulo">Voe por dentro do apartamento</h2>
-          </div>
-        </div>
-        <div class="tour-frame">
-          <img src="assets/fotos/tour-3d-capa.jpg" width="1600" height="900" alt="Sala do apartamento em modelo 3D ilustrativo" loading="lazy">
-          <button class="btn btn-primary" type="button" data-tour="tour-3d.html">Iniciar tour 3D</button>
-        </div>
-        <p class="tour-note">Modelo 3D ilustrativo feito a partir do vídeo do imóvel. Medidas e acabamentos são estimados; confira na visita. <a href="tour-3d.html" target="_blank" rel="noopener">Abrir em tela cheia</a></p>
       </div>
     </section>
 
@@ -810,21 +811,31 @@
   <script src="app.js"></script>
 <script>
 (function(){
-  var f=document.querySelector('.hero-tour'),b=document.querySelector('.hero-tour-pause'),cap=document.querySelector('.hero-photo-cap');
-  var querTocar=!matchMedia('(prefers-reduced-motion: reduce)').matches,visivel=true,tour=null;
-  function aplica(){if(!tour)return;tour.roda(querTocar&&visivel);b.textContent=querTocar?'Pausar tour':'Tocar tour'}
-  function liga(){
-    var t=f.contentWindow&&f.contentWindow.tour;if(tour||!t)return;tour=t;
-    f.classList.add('pronto');b.hidden=false;cap.textContent='Tour 3D ilustrativo · medidas estimadas';aplica();
+  var imgs=document.querySelectorAll('.tour-slides img'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
+      pausa=document.querySelector('.hero-tour-pause'),cap=document.querySelector('.hero-photo-cap'),barra=document.querySelector('.tour-comodos .container'),
+      atual=0,camada=0,relogio=null,visivel=true,tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostra(i){
+    atual=(i+bts.length)%bts.length;
+    var b=bts[atual],novo=imgs[1-camada];
+    bts.forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
+    barra.scrollTo({left:b.offsetLeft-barra.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
+    novo.onload=function(){
+      if(bts[atual]!==b)return;
+      novo.alt=b.textContent+', em imagem 3D ilustrativa';imgs[camada].alt='';
+      imgs[camada].classList.remove('on');novo.classList.add('on');camada=1-camada;
+      cap.textContent=b.textContent+' · imagem 3D ilustrativa';
+    };
+    if(novo.getAttribute('src')===b.dataset.img)novo.onload();else novo.src=b.dataset.img;
   }
-  f.addEventListener('load',liga);liga();
-  b.addEventListener('click',function(){querTocar=!querTocar;aplica()});
-  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;aplica()}).observe(f);
+  function agenda(){
+    clearInterval(relogio);pausa.textContent=tocando?'Pausar':'Passar sozinho';
+    document.querySelector('.property-hero').classList.toggle('parado',!tocando);
+    if(tocando&&visivel)relogio=setInterval(function(){mostra(atual+1)},5000);
+  }
+  bts.forEach(function(b,i){b.addEventListener('click',function(){tocando=false;agenda();mostra(i)})});
+  pausa.addEventListener('click',function(){tocando=!tocando;agenda()});
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.property-hero'));
 })();
-document.querySelector('[data-tour]').addEventListener('click',function(){
-  var f=document.createElement('iframe');f.src=this.dataset.tour;f.title='Tour 3D do Ed. Residencial Vitória';f.allow='fullscreen';
-  this.parentNode.replaceChildren(f);
-});
 </script>
 </body>
 </html>

@@ -1556,18 +1556,23 @@ ul { margin-top: 0; }
   .hero-actions .btn { flex: 1 1 auto; }
 }
 
-/* ---------- Tour 3D ---------- */
-.tour-section { padding: 72px 0; scroll-margin-top: 80px; }
-.tour-section .sec-head { margin-bottom: 28px; }
-.tour-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #D6CEC2; }
-.tour-frame img, .tour-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-.tour-frame .btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 36, 72, .4); }
-.tour-note { margin-top: 14px; color: var(--muted); font-size: 13px; }
-.tour-note a { color: var(--orange-ink); text-decoration: underline; }
-@media (max-width: 700px) { .tour-section { padding: 52px 0; } .tour-frame { aspect-ratio: 3 / 4; } }
-
-.property-hero > .hero-tour { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
-.property-hero > .hero-tour.pronto { opacity: 1; }
-.hero-actions [hidden] { display: none; }
+/* ---------- Tour 3D no banner ---------- */
+.tour-slides { position: absolute; inset: 0; overflow: hidden; }
+.tour-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1); transition: opacity .9s ease, transform 6s linear; }
+.tour-slides img.on { opacity: 1; transform: scale(1.07); }
+.property-hero.parado .tour-slides img { transform: none; transition: opacity .5s ease; }
+.tour-comodos { background: var(--navy-deep); }
+.tour-comodos .container { position: relative; display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: thin; }
+.tour-comodos button { flex: 1 0 auto; padding: 10px 14px; border: 1px solid rgba(247, 243, 236, .35); border-radius: 3px; background: transparent; color: var(--cream); font: 700 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.tour-comodos button[aria-current] { background: var(--orange); border-color: var(--orange); color: var(--navy-deep); }
+.tour-comodos button:focus-visible { outline: 2px solid var(--orange-soft); outline-offset: 2px; }
 .property-hero .hero-actions .hero-tour-pause { position: absolute; top: 30px; right: 24px; width: auto; flex: 0; min-height: 0; padding: 8px 12px; background: rgba(0, 20, 40, .72); border-color: rgba(247, 243, 236, .35); color: var(--cream); font-size: 9px; white-space: nowrap; }
 @media (max-width: 700px) { .property-hero .hero-actions .hero-tour-pause { top: 66px; right: 18px; } }
+@media (min-width: 701px) {
+  .tour-comodos .container { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .tour-comodos button { flex: 0 0 auto; }
+  .property-hero.tem-3d { height: clamp(460px, 52vw, 80vh); }
+}
+.tour-comodos .container { scrollbar-width: none; }
+.property-hero.tem-3d::before { background: linear-gradient(180deg, rgba(0, 20, 40, .35) 0%, transparent 22%, transparent 72%, rgba(0, 20, 40, .65) 100%); }
+@media (min-width: 701px) { .tour-comodos .container { gap: 5px; } .tour-comodos button { padding: 9px 9px; font-size: 10px; letter-spacing: .05em; } }
