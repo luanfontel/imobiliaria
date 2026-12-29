@@ -1783,3 +1783,30 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
 .imovel2 .bloco-predio .ficha-mais { margin-bottom: 14px; }
 .imovel2 .entorno-lista li { padding: 3px 0; }
 .imovel2 .entorno-lista small { display: inline; margin-right: 6px; }
+
+/* alinhamento: tudo na largura do cabeçalho; os três blocos com as mesmas linhas */
+.imovel2 .topo-tour, .imovel2 .tres, .imovel2 .faixa { width: min(var(--container), calc(100% - 96px)); }
+.imovel2 .bloco-predio { padding: 16px; }
+.imovel2 .bloco-predio .predio3d { border-radius: 12px; }
+.imovel2 .bloco-predio .ficha { padding: 0; }
+@media (min-width: 1150px) {
+  .imovel2 .entorno-chips, .imovel2 .fotos-abas { flex: none; height: 108px; align-content: flex-start; overflow: hidden; }
+  .imovel2 .bloco-predio h2 { margin-bottom: 108px; padding-bottom: 0; }
+  .imovel2 .bloco-predio h2 + .predio3d { margin-top: 0; }
+  .imovel2 .entorno-mapa, .imovel2 .bloco-predio .predio3d { flex: none; height: 440px; }
+  .imovel2 .entorno-mapa svg { height: 100%; }
+  .imovel2 .entorno-chips button, .imovel2 .fotos-abas button { padding: 6px 9px; font-size: 12px; }
+  .imovel2 .fotos-topo { min-height: 27px; }
+}
+@media (max-width: 1180px) { .imovel2 .topo-tour, .imovel2 .tres, .imovel2 .faixa { width: calc(100% - 64px); } }
+@media (max-width: 760px) { .imovel2 .topo-tour, .imovel2 .tres, .imovel2 .faixa { width: calc(100% - 36px); } }
+@media (min-width: 1150px) {
+  .imovel2 .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .imovel2 .bloco-predio h2 { margin-bottom: 118px; }
+}
+/* a lista do mapa ocupa o resto do bloco, para terminar na mesma linha dos outros */
+@media (min-width: 1150px) {
+  .imovel2 .entorno-lista { display: flex; flex: 1; flex-direction: column; }
+  .imovel2 .entorno-lista li { flex: 1; max-height: 56px; }
+  .imovel2 #entorno .nota { margin-top: auto; }
+}
