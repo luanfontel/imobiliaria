@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
-<body class="page-home">
+<body class="page-home ficha3d">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="site-header" id="topo">
@@ -47,6 +48,11 @@
   </header>
 
   <main id="conteudo">
+    <!-- CATÁLOGO DE EMPREENDIMENTOS (dados em catalogo.js) -->
+    <div class="catalogo" id="catalogo">
+      <noscript><p class="catalogo-semjs"><a href="imovel.html">Ed. Residencial Vitória: ver o imóvel</a></p></noscript>
+    </div>
+
     <!-- HERO + BUSCA -->
     <section class="home-hero" aria-labelledby="hero-title">
       <div class="hero-media">
@@ -123,128 +129,7 @@
       </div>
     </div>
 
-    <!-- DESTAQUE ED. RESIDENCIAL VITÓRIA -->
-    <section class="section" aria-labelledby="destaque-titulo">
-      <div class="container feature-showcase">
-        <div class="feature-media">
-          <figure class="feature-main">
-            <img src="assets/fotos/fachada.jpg" width="1080" height="1080" alt="Fachada do Ed. Residencial Vitória, na Tv. Humaitá, Pedreira">
-            <span class="chip-accent"><span class="dot"></span>Anúncio real</span>
-            <figcaption class="media-cap">Fachada · Ed. Residencial Vitória</figcaption>
-          </figure>
-          <figure class="feature-side">
-            <img src="assets/fotos/apto-sala.jpg" width="720" height="580" alt="Sala do apartamento do Ed. Residencial Vitória">
-            <figcaption class="media-cap">Sala</figcaption>
-          </figure>
-          <figure class="feature-side">
-            <img src="assets/fotos/apto-varanda.jpg" width="720" height="580" alt="Varanda do apartamento do Ed. Residencial Vitória">
-            <figcaption class="media-cap">Varanda</figcaption>
-          </figure>
-        </div>
 
-        <div class="feature-copy">
-          <p class="meta-line">
-            <span class="real">Destaque</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Para alugar</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Pedreira</span>
-          </p>
-          <h2 id="destaque-titulo">Ed. Residencial Vitória</h2>
-          <p class="feature-address">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            Tv. Humaitá · Pedreira, Belém/PA
-          </p>
-          <p>Apartamento de 86 m² com 3 quartos, sendo 1 suíte, móveis modulados, posição nascente, andar alto e 2 vagas. Aluguel com condomínio e IPTU inclusos.</p>
-
-          <div class="spec-row" aria-label="Características do imóvel">
-            <div class="spec"><strong>86 m²</strong><span>Área do imóvel</span></div>
-            <div class="spec"><strong>3 quartos</strong><span>1 suíte</span></div>
-            <div class="spec"><strong>2 vagas</strong><span>Garagem</span></div>
-            <div class="spec"><strong>Nascente</strong><span>Andar alto</span></div>
-          </div>
-
-          <p class="price-row"><strong>R$ 4.800</strong><span>/mês</span></p>
-          <p class="price-note">Condomínio e IPTU inclusos</p>
-
-          <div class="feature-actions">
-            <a class="btn btn-primary" href="imovel.html">
-              Ver imóvel completo
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn-outline" href="imovel.html#atendimento">Agendar visita</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- IMÓVEIS EM DESTAQUE -->
-    <section class="section section--paper section--bordered" aria-labelledby="destaques-titulo">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Seleção da Fênix</p>
-            <h2 id="destaques-titulo">Imóveis em destaque</h2>
-          </div>
-          <a class="link-more" href="busca.html">Ver todos os imóveis
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <div class="cards-grid cards-grid--3">
-          <article class="prop-card">
-            <div class="example-media">
-              <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
-              <span class="example-word" aria-hidden="true">Fênix</span>
-              <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
-            </div>
-            <div class="prop-body">
-              <p class="prop-loc">Bairro · Belém/PA</p>
-              <h3 class="prop-title">Imóvel exemplo 01</h3>
-              <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
-              <div class="prop-foot">
-                <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
-                <span class="example-note">Card de exemplo</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop-card">
-            <div class="example-media">
-              <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
-              <span class="example-word" aria-hidden="true">Fênix</span>
-              <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
-            </div>
-            <div class="prop-body">
-              <p class="prop-loc">Bairro · Belém/PA</p>
-              <h3 class="prop-title">Imóvel exemplo 02</h3>
-              <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
-              <div class="prop-foot">
-                <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
-                <span class="example-note">Card de exemplo</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop-card">
-            <div class="example-media">
-              <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
-              <span class="example-word" aria-hidden="true">Fênix</span>
-              <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
-            </div>
-            <div class="prop-body">
-              <p class="prop-loc">Bairro · Belém/PA</p>
-              <h3 class="prop-title">Imóvel exemplo 03</h3>
-              <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
-              <div class="prop-foot">
-                <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
-                <span class="example-note">Card de exemplo</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- BAIRROS -->
     <section class="section" id="bairros" aria-labelledby="bairros-titulo">
@@ -496,5 +381,8 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="catalogo.js?v=1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="predio.js?v=2"></script>
 </body>
 </html>

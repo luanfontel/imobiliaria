@@ -1612,3 +1612,13 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
   .tour-comodos button { flex: 0 0 auto; }
   .ficha { overflow-y: auto; }
 }
+
+/* ---------- Catálogo da página principal ---------- */
+.catalogo { background: var(--cream); }
+.catalogo .vitrine + .vitrine { border-top: 1px solid var(--sand); }
+.ficha h2.ficha-nome { margin: 0; font: 700 26px/1.2 var(--serif); }
+.ficha h3 { margin: 20px 0 10px; font: 600 16px/1.3 var(--serif); }
+.visor-vazio { display: grid; place-content: center; padding: 24px; text-align: center; color: #fff; }
+.visor-vazio p { margin: 0; font: 500 14px/1.6 var(--sans); opacity: .85; }
+.visor-vazio strong { display: block; font: 700 24px/1.4 var(--serif); }
+.catalogo-semjs { padding: 40px; text-align: center; }

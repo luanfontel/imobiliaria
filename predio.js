@@ -1,8 +1,8 @@
 /* Modelo 3D ilustrativo do Ed. Residencial Vitória, feito a partir das fotos.
    Medidas, andares e janelas são aproximados. Arraste para girar 360°. */
 (function () {
-  var el = document.querySelector('.predio3d');
-  if (!el) return;
+  function monta(el) {
+  var exemplo = el.dataset.modelo === 'exemplo';
   function semModelo() { el.classList.add('sem3d'); }
   if (!window.THREE) return semModelo();
   var R;
@@ -71,7 +71,10 @@
     [-p, -p / 3, p / 3, p].forEach(function (u) { F(u - 0.04, u + 0.04, y + 0.1, y + 2.5, 0.05, 0.1, 'escuro'); });
   }
 
-  var ANDARES = 17, PD = 3, BASE = 4.4, TOPO = BASE + ANDARES * PD;
+  if (exemplo) {        /* volume neutro: não representa um prédio real */
+    ['bege', 'tijolo', 'verde'].forEach(function (k) { M[k].color.set(k === 'bege' ? 0xd9dde2 : k === 'tijolo' ? 0xaab3bd : 0xbfc6ce); });
+  }
+  var ANDARES = +el.dataset.andares || 17, PD = 3, BASE = 4.4, TOPO = BASE + ANDARES * PD;
   var BLOCO = ['tijolo', 'tijolo', 'branco', 'branco', 'bege', 'bege'];
   caixa(-8, 8, BASE, TOPO, 3.2, 9, BLOCO);            /* bloco da rua */
   caixa(-8, 8, BASE, TOPO, -9, -3.2, BLOCO);          /* bloco dos fundos */
@@ -142,7 +145,7 @@
   t.fillStyle = '#fff'; t.fillRect(0, 0, 512, 96); t.fillStyle = '#1c2f6b'; t.font = '700 60px Sora, sans-serif';
   t.textAlign = 'center'; t.textBaseline = 'middle'; t.fillText('VITÓRIA', 256, 52);
   var placa = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.68), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(letreiro) }));
-  placa.position.set(0, 4.05, 11.75); cena.add(placa);
+  placa.position.set(0, 4.05, 11.75); if (!exemplo) cena.add(placa);
 
   var chao = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 0.4, 72), M.piso);
   chao.position.y = -0.22; chao.receiveShadow = true; cena.add(chao);
@@ -185,5 +188,10 @@
     b.addEventListener('click', function () { girando = false; angulo += (+b.dataset.girar) * Math.PI / 4; pede(); });
   });
   tamanho(); pede();
-  window.predio = { gira: function (a) { girando = false; angulo = a; desenha(); } };
+  if (!window.predio) window.predio = { gira: function (a) { girando = false; angulo = a; desenha(); } };
+  }
+  var perto = new IntersectionObserver(function (itens) {
+    itens.forEach(function (i) { if (i.isIntersecting) { perto.unobserve(i.target); monta(i.target); } });
+  }, { rootMargin: '300px' });
+  document.querySelectorAll('.predio3d').forEach(function (el) { perto.observe(el); });
 })();
