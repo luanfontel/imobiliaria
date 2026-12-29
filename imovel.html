@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-<body class="page-imovel">
+<body class="page-imovel ficha3d">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="site-header" id="topo">
@@ -47,33 +48,19 @@
   </header>
 
   <main id="conteudo">
-    <!-- HERO -->
-    <section class="property-hero tem-3d" aria-label="Foto principal do imóvel">
-      <div class="tour-slides">
-        <img class="on" src="assets/tour/sala.jpg" width="1600" height="900" alt="Sala, em imagem 3D ilustrativa">
-        <img alt="" width="1600" height="900">
-      </div>
-      <div class="container property-hero-inner">
-        <div class="hero-badges">
-          <span class="chip-accent"><span class="dot"></span>Anúncio real</span>
-          <span class="chip-light">Para alugar</span>
-          <span class="chip-light">Apartamento</span>
-        </div>
-        <div class="hero-bottom">
-          <span class="hero-photo-cap" aria-live="polite">Sala · imagem 3D ilustrativa</span>
-          <div class="hero-actions">
-            <button class="btn btn-primary hero-tour-pause" type="button">Pausar</button>
-            <a class="btn btn-primary hero-gallery-btn" href="#galeria" data-gallery-open="0">
-              Ver todas as fotos (18)
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+    <!-- VITRINE: imagens, prédio em 3D e resumo -->
+    <section class="vitrine" aria-labelledby="imovel-titulo">
+      <div class="vitrine-midia">
+        <div class="visor">
+          <div class="tour-slides">
+            <img class="on" src="assets/tour/sala.jpg" width="1600" height="900" alt="Sala, em imagem 3D ilustrativa">
+            <img alt="" width="1600" height="900">
           </div>
+          <span class="visor-tag" aria-live="polite">Sala · imagem 3D ilustrativa</span>
+          <button class="visor-pausa" type="button">Pausar</button>
         </div>
-      </div>
-    </section>
-
-    <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
-      <div class="container">
+        <nav class="tour-comodos" aria-label="Ver os cômodos em 3D">
+      <div class="lista">
         <button type="button" data-img="assets/tour/sala.jpg" aria-current="true">Sala</button>
         <button type="button" data-img="assets/tour/cozinha.jpg">Cozinha</button>
         <button type="button" data-img="assets/tour/servico.jpg">Área de serviço</button>
@@ -88,6 +75,35 @@
         <button type="button" data-img="assets/tour/fachada.jpg">Fachada</button>
       </div>
     </nav>
+      </div>
+
+      <div class="predio3d" role="img" aria-label="Modelo 3D ilustrativo do Ed. Residencial Vitória">
+        <img class="predio-foto" src="assets/fotos/fachada.jpg" alt="" loading="lazy">
+        <div class="predio-controles">
+          <button type="button" data-girar="-1" aria-label="Girar o prédio para a esquerda">‹</button>
+          <span>arraste para girar · modelo ilustrativo</span>
+          <button type="button" data-girar="1" aria-label="Girar o prédio para a direita">›</button>
+        </div>
+      </div>
+
+      <div class="ficha">
+        <p class="ficha-selos"><span>Anúncio real</span><span>Para alugar</span><span>Apartamento</span></p>
+        <h1 id="imovel-titulo">Ed. Residencial Vitória: 3 quartos com suíte</h1>
+        <p class="ficha-end">Tv. Humaitá · Pedreira, Belém/PA</p>
+        <p class="ficha-preco"><strong>R$ 4.800</strong> /mês</p>
+        <p class="ficha-inc">Condomínio e IPTU inclusos · código do imóvel a confirmar</p>
+        <ul class="ficha-nums"><li><b>3</b>quartos</li><li><b>1</b>suíte</li><li><b>2</b>vagas</li><li><b>86</b>m²</li></ul>
+        <h2>Área de lazer</h2>
+        <ul class="ficha-lazer"><li>Piscina</li><li>Deck</li><li>Churrasqueira</li><li>Salão de festas</li><li>Salão de jogos</li><li>Academia</li><li>Brinquedoteca</li><li>Playground</li></ul>
+        <h2>Também tem</h2>
+        <p class="ficha-mais">Móveis modulados · Nascente · Andar alto</p>
+        <div class="ficha-acoes">
+          <a class="btn btn-primary" href="#atendimento">Quero agendar visita</a>
+          <a class="btn btn-outline" href="#galeria" data-gallery-open="0">Ver todas as fotos (18)</a>
+        </div>
+        <p class="ficha-rodape">Fênix Imobiliária · CRECI/PA J-871<br>Telefone/WhatsApp (91) 00000-0000 · <em>a confirmar</em></p>
+      </div>
+    </section>
 
     <!-- BREADCRUMB -->
     <div class="crumbs-bar">
@@ -105,60 +121,6 @@
         </nav>
       </div>
     </div>
-
-    <!-- RESUMO -->
-    <section class="summary-section" aria-labelledby="imovel-titulo">
-      <div class="container summary">
-        <div class="summary-main">
-          <div class="summary-meta">
-            <span class="code">Código do imóvel · a confirmar</span>
-            <span class="badge-line">Para alugar</span>
-            <span class="badge-line">Anúncio real</span>
-          </div>
-          <h1 id="imovel-titulo">Ed. Residencial Vitória: 3 quartos com suíte</h1>
-          <p class="address-line">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            Tv. Humaitá · Pedreira, Belém/PA
-          </p>
-
-          <ul class="chips" aria-label="Características principais do imóvel">
-            <li>Pedreira</li>
-            <li>Apartamento</li>
-            <li>86 m²</li>
-            <li>3 quartos</li>
-            <li>1 suíte</li>
-            <li>2 vagas</li>
-          </ul>
-          <p class="summary-extra">
-            <span>Móveis modulados</span>
-            <span>Nascente</span>
-            <span>Andar alto</span>
-          </p>
-        </div>
-
-        <aside class="price-card" aria-label="Condições do aluguel">
-          <p class="eyebrow">Aluguel mensal</p>
-          <p class="price-line"><strong>R$ 4.800</strong><span>/mês</span></p>
-          <p class="price-note">Condomínio e IPTU inclusos</p>
-
-          <dl class="price-breakdown">
-            <div><dt>Aluguel</dt><dd>R$ 4.800</dd></div>
-            <div><dt>Condomínio</dt><dd>Incluso</dd></div>
-            <div><dt>IPTU</dt><dd>Incluso</dd></div>
-            <div class="total"><dt>Total mensal</dt><dd>R$ 4.800</dd></div>
-          </dl>
-
-          <div class="price-actions">
-            <a class="btn btn-primary" href="#atendimento">
-              Quero agendar visita
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn-outline" href="index.html#contato">Falar com um especialista</a>
-          </div>
-          <p class="price-foot">Fênix Imobiliária · CRECI/PA J-871<br>Telefone/WhatsApp (91) 00000-0000 · <em>a confirmar</em></p>
-        </aside>
-      </div>
-    </section>
 
     <!-- GALERIA -->
     <section class="section section--paper section--bordered gallery-section" id="galeria" aria-labelledby="galeria-titulo">
@@ -809,10 +771,12 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="predio.js?v=1"></script>
 <script>
 (function(){
   var imgs=document.querySelectorAll('.tour-slides img'),bts=[].slice.call(document.querySelectorAll('.tour-comodos button')),
-      pausa=document.querySelector('.hero-tour-pause'),cap=document.querySelector('.hero-photo-cap'),barra=document.querySelector('.tour-comodos .container'),
+      pausa=document.querySelector('.visor-pausa'),cap=document.querySelector('.visor-tag'),barra=document.querySelector('.tour-comodos .lista'),
       atual=0,camada=0,relogio=null,visivel=true,tocando=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mostra(i){
     atual=(i+bts.length)%bts.length;
@@ -829,12 +793,12 @@
   }
   function agenda(){
     clearInterval(relogio);pausa.textContent=tocando?'Pausar':'Passar sozinho';
-    document.querySelector('.property-hero').classList.toggle('parado',!tocando);
+    document.querySelector('.visor').classList.toggle('parado',!tocando);
     if(tocando&&visivel)relogio=setInterval(function(){mostra(atual+1)},5000);
   }
   bts.forEach(function(b,i){b.addEventListener('click',function(){tocando=false;agenda();mostra(i)})});
   pausa.addEventListener('click',function(){tocando=!tocando;agenda()});
-  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.property-hero'));
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;agenda()}).observe(document.querySelector('.visor'));
 })();
 </script>
 </body>
