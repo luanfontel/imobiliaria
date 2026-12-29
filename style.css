@@ -1820,3 +1820,7 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
 .imovel2 .bloco-predio .lz-itens li { gap: 7px; padding: 7px 8px; font-size: 12px; }
 .imovel2 .bloco-predio .lz-itens svg { width: 19px; height: 19px; }
 @media (max-width: 759px) { .imovel2 .bloco-predio .predio3d { flex: none; height: 520px; } }
+
+/* sem a instrução sobre o prédio: ficam só as duas setas */
+.imovel2 .predio-controles { background: none; }
+.imovel2 .predio-controles button { background: rgba(0, 36, 72, .7); }
