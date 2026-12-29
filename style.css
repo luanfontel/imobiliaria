@@ -1692,3 +1692,85 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
   .filtro .campo:last-of-type { grid-column: 1 / -1; }
   .catalogo .predio3d { height: 520px; }
 }
+
+/* ---------- Página do imóvel (modelo 2) ---------- */
+.imovel2 main { padding-bottom: 40px; background: var(--cream); font-family: var(--sans); color: var(--ink); }
+.imovel2 main ul { list-style: none; margin: 0; padding: 0; }
+.imovel2 h2 { margin: 0; font: 700 21px/1.3 var(--serif); }
+.imovel2 main svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.topo-tour { width: min(1340px, calc(100% - 28px)); margin: 0 auto; padding-top: 14px; }
+.imovel2 .topo-tour .visor { flex: none; aspect-ratio: auto; height: clamp(420px, 68vh, 700px); }
+.tres { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: min(1380px, calc(100% - 28px)); margin: 20px auto 0; }
+.bloco { min-width: 0; padding: 16px; border: 1px solid var(--sand); border-radius: 16px; background: #fff; scroll-margin-top: 90px; }
+.imovel2 .tres > .bloco { display: flex; flex-direction: column; gap: 10px; }
+.entorno-chips, .fotos-abas, .pilulas { display: flex; flex-wrap: wrap; gap: 6px; }
+.entorno-chips button, .fotos-abas button, .pilulas span { display: flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #C9BDA7; border-radius: 20px; background: #fff; color: var(--ink); font: 600 12.5px/1.2 var(--sans); cursor: pointer; }
+.entorno-chips i { width: 9px; height: 9px; border-radius: 50%; }
+.entorno-chips button[aria-pressed="true"], .fotos-abas button[aria-pressed="true"], .pilulas input:checked + span { border-color: var(--orange); background: var(--orange); }
+.entorno-mapa { overflow: hidden; border-radius: 12px; background: #EFE9DE; }
+.imovel2 .entorno-mapa svg { display: block; width: 100%; height: auto; fill: initial; stroke: none; stroke-width: 1; }
+.entorno-mapa text { text-anchor: middle; font-family: var(--sans); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.entorno-mapa .rua { fill: #6d6455; font-size: 10px; font-weight: 700; }
+.entorno-mapa .predio { fill: var(--ink); font-size: 13px; font-weight: 800; stroke-width: 4px; }
+.entorno-mapa .num { fill: #fff; font-size: 10px; font-weight: 800; stroke: none; }
+.entorno-lista li { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--sand); font-size: 13px; }
+.entorno-lista i { display: grid; flex: 0 0 auto; place-content: center; min-width: 10px; min-height: 10px; border-radius: 50%; color: #fff; font: 700 10px/18px var(--sans); }
+.entorno-lista i:not(:empty) { width: 18px; }
+.entorno-lista small { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+.entorno-lista b { margin-left: auto; white-space: nowrap; }
+.imovel2 .nota { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+.imovel2 .bloco-predio { padding: 0; overflow: hidden; }
+.imovel2 .bloco-predio .predio3d { flex: 1; min-height: 520px; height: auto; border-radius: 0; }
+.imovel2 .predio3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.imovel2 .bloco-predio .ficha { overflow: visible; height: auto; padding: 6px 18px 18px; border: 0; background: none; }
+.imovel2 .bloco-predio .ficha h1 { font-size: 21px; }
+.imovel2 .bloco-predio .ficha-preco { margin-top: 10px; }
+.imovel2 .bloco-predio .ficha-preco strong { font-size: 30px; }
+.imovel2 .bloco-predio .btn { justify-content: center; margin-top: 12px; }
+.fotos-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.fotos-topo a { color: var(--orange-ink); font-weight: 700; font-size: 13px; }
+.fotos-grade { display: grid; flex: 1; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(130px, 1fr); gap: 8px; }
+.imovel2 .fotos-grade .gallery-item { border-radius: 10px; }
+.imovel2 .fotos-grade .gallery-item[hidden] { display: none; }
+.imovel2 .fotos-grade .gallery-item::after { background: none; }
+.fotos-grade .gallery-item span { position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 4px 9px; border-radius: 6px; background: rgba(0, 36, 72, .85); color: #fff; font: 600 11px/1.3 var(--sans); }
+.imovel2 .fotos-grade .gallery-item[data-mais]::after { content: attr(data-mais); z-index: 3; display: grid; place-content: center; background: rgba(0, 36, 72, .68); color: #fff; font: 700 21px var(--serif); }
+.faixa { width: min(1200px, calc(100% - 28px)); margin: 20px auto 0; }
+.imovel2 .lz-nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.lz-nums li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: 10px; background: var(--sand); text-align: center; font-size: 11.5px; }
+.lz-nums svg { width: 22px; height: 22px; color: var(--orange-ink); }
+.lz-nums b { font: 700 18px/1.3 var(--serif); white-space: nowrap; }
+.imovel2 .lz-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.lz-itens li { display: flex; align-items: center; gap: 9px; padding: 11px 12px; border: 1px solid var(--sand); border-radius: 10px; font-size: 13px; font-weight: 600; }
+.lz-itens svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--navy); }
+.visita { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 24px; align-items: end; padding: 8px; }
+.visita fieldset { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.visita legend, .visita-nome > span { margin-bottom: 10px; padding: 0; font: 600 16px/1.3 var(--serif); }
+.visita-nome { display: flex; flex-direction: column; }
+.visita-nome input, .visita-aviso textarea { width: 100%; padding: 13px 14px; border: 1px solid #C9BDA7; border-radius: 10px; font: 500 15px var(--sans); color: var(--ink); }
+.pilulas label { cursor: pointer; }
+.pilulas input { position: absolute; opacity: 0; pointer-events: none; }
+.pilulas input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
+.btn-zap { justify-content: center; min-height: 50px; background: #16803F; color: #fff; }
+.btn-zap:hover { background: #126B34; color: #fff; }
+.visita-aviso { grid-column: 1 / -1; display: grid; gap: 8px; justify-items: start; padding: 14px; border-radius: 10px; background: var(--sand); }
+.visita-aviso[hidden] { display: none; }
+.visita-aviso p { margin: 0; }
+.visita-aviso button { padding: 9px 14px; border: 1px solid var(--navy); border-radius: 8px; background: #fff; font: 700 13px var(--sans); cursor: pointer; }
+@media (min-width: 760px) {
+  .tres { grid-template-columns: 1fr 1fr; }
+  .tres .bloco-predio { grid-column: 1 / -1; grid-row: 1; }
+}
+@media (min-width: 1150px) {
+  .tres { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.05fr); }
+  .tres .bloco-predio { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 759px) {
+  .imovel2 .topo-tour .visor { height: auto; aspect-ratio: 4 / 3; }
+  .imovel2 .bloco-predio .predio3d { flex: none; height: 520px; }
+  .imovel2 .lz-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .imovel2 .lz-itens { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 899px) {
+  .visita { grid-template-columns: 1fr; gap: 16px; }
+}
