@@ -1774,3 +1774,12 @@ body.ficha3d { --serif: "Sora", system-ui, sans-serif; --sans: "Inter", system-u
 @media (max-width: 899px) {
   .visita { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* prédio mais baixo, com as informações principais embaixo */
+.imovel2 .bloco-predio .predio3d { flex: none; height: 520px; min-height: 0; }
+.imovel2 .bloco-predio .ficha { display: flex; flex: 1; flex-direction: column; padding-top: 4px; }
+.imovel2 .bloco-predio .lz-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 10px; }
+.imovel2 .bloco-predio .btn { margin-top: auto; }
+.imovel2 .bloco-predio .ficha-mais { margin-bottom: 14px; }
+.imovel2 .entorno-lista li { padding: 3px 0; }
+.imovel2 .entorno-lista small { display: inline; margin-right: 6px; }

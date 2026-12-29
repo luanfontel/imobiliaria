@@ -7,7 +7,7 @@ const LOCAIS={"farmacia":[["Drogasil",93,[81,45]],["Drogasil (2ª loja)",169,[-1
   if (!box) return;
   var CAT = { farmacia: ['Farmácias', '#D64545'], mercado: ['Supermercados', '#2E8B57'], padaria: ['Padarias', '#B7791F'], escola: ['Escolas', '#2F6DB5'],
     academia: ['Academias', '#7B4FC9'], salao: ['Salões de beleza', '#D0488A'], clinica: ['Clínicas', '#168C8C'], comer: ['Restaurantes', '#C2571A'] };
-  var W = 500, H = 540, E = (W / 2 - 12) / 505, cx = W / 2, cy = H / 2;
+  var W = 500, H = 480, E = (W / 2 - 12) / 505, cx = W / 2, cy = H / 2;
   var pt = function (p) { return [cx + p[0] * E, cy + p[1] * E]; };
   var total = Object.keys(LOCAIS).reduce(function (n, k) { return n + LOCAIS[k].length; }, 0);
   var chips = box.querySelector('.entorno-chips'), alvo = box.querySelector('.entorno-mapa'), lista = box.querySelector('.entorno-lista');
