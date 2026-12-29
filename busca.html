@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar imóveis · Fênix Imobiliária</title>
+  <meta name="description" content="Encontre imóveis para alugar em Belém/PA com a Fênix Imobiliária. Filtre por tipo, bairro, faixa de preço e quartos.">
+  <link rel="icon" href="assets/logo-fenix.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-busca">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Fênix Imobiliária — Início">
+        <img class="brand-logo" src="assets/logo-fenix.jpg" width="52" height="52" alt="Logotipo Fênix Imobiliária">
+        <span class="brand-text">
+          <strong>Fênix Imobiliária</strong>
+          <small>CRECI/PA J-871 · Belém/PA</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="busca.html">Comprar</a>
+        <a href="busca.html" aria-current="page">Alugar</a>
+        <a href="index.html#bairros">Bairros</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="anunciar.html">Anunciar seu imóvel</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-instagram" href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.9" r="1" fill="currentColor"/></svg>
+          @meuimovelfenix
+        </a>
+        <a class="btn btn-primary btn-sm" href="anunciar.html">Anunciar seu imóvel</a>
+        <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- MASTHEAD -->
+    <section class="page-masthead dark-band" aria-labelledby="busca-titulo">
+      <div class="container masthead-grid">
+        <div class="masthead-copy">
+          <nav aria-label="Trilha de navegação">
+            <ol class="breadcrumb">
+              <li><a href="index.html">Início</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li><a href="busca.html">Alugar</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li aria-current="page">Busca de imóveis</li>
+            </ol>
+          </nav>
+          <p class="eyebrow eyebrow--light">Busca de imóveis · Belém/PA</p>
+          <h1 id="busca-titulo">Imóveis para <em>alugar</em> em Belém</h1>
+          <p class="lead">Refine a busca por tipo, bairro, faixa de preço e quartos. A vitrine combina o anúncio real do Ed. Residencial Vitória a exemplos de imóveis.</p>
+        </div>
+        <div class="masthead-aside" aria-label="Resumo da vitrine">
+          <strong>6</strong>
+          <span>opções na vitrine</span>
+          <small>1 anúncio real + 5 exemplos</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <div class="filter-bridge">
+      <div class="container">
+        <form class="search-panel filter-panel" action="busca.html" method="get" aria-label="Filtrar imóveis">
+          <div class="search-field">
+            <span class="f-label" id="f-op-label">Operação</span>
+            <div class="seg" role="radiogroup" aria-labelledby="f-op-label">
+              <label><input type="radio" name="operacao" value="comprar"><span>Comprar</span></label>
+              <label><input type="radio" name="operacao" value="alugar" checked><span>Alugar</span></label>
+            </div>
+          </div>
+          <div class="search-field">
+            <label class="f-label" for="f-tipo">Tipo</label>
+            <div class="select-wrap">
+              <select class="select" id="f-tipo" name="tipo">
+                <option value="">Todos os tipos</option>
+                <option>Apartamento</option>
+                <option>Casa</option>
+                <option>Cobertura</option>
+                <option>Comercial</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-field">
+            <label class="f-label" for="f-bairro">Bairro</label>
+            <div class="select-wrap">
+              <select class="select" id="f-bairro" name="bairro">
+                <option value="">Todos os bairros</option>
+                <option>Umarizal</option>
+                <option>Nazaré</option>
+                <option>Batista Campos</option>
+                <option>Reduto</option>
+                <option>Pedreira</option>
+                <option>Marco</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-field">
+            <label class="f-label" for="f-faixa">Faixa de preço</label>
+            <div class="select-wrap">
+              <select class="select" id="f-faixa" name="faixa">
+                <option value="">Qualquer faixa</option>
+                <option>Até R$ 5 mil</option>
+                <option>R$ 5 mil a R$ 10 mil</option>
+                <option>R$ 10 mil a R$ 500 mil</option>
+                <option>R$ 500 mil a R$ 1 mi</option>
+                <option>Acima de R$ 1 mi</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-field">
+            <label class="f-label" for="f-quartos">Quartos</label>
+            <div class="select-wrap">
+              <select class="select" id="f-quartos" name="quartos">
+                <option value="">Qualquer</option>
+                <option>1+</option>
+                <option>2+</option>
+                <option>3+</option>
+                <option>4+</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
+
+        <div class="filter-meta">
+          <div class="active-filters">
+            <span class="filter-meta-label">Filtros ativos</span>
+            <a class="filter-chip" href="busca.html" aria-label="Remover filtro Alugar">Alugar <span class="chip-x" aria-hidden="true">×</span></a>
+            <a class="clear-link" href="busca.html">Limpar filtros</a>
+          </div>
+          <p class="small">1 anúncio real + 5 exemplos de vitrine.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTADOS + MAPA -->
+    <section class="results-section" id="resultados" aria-label="Resultados da busca">
+      <div class="container search-layout">
+        <div class="results-col">
+          <div class="results-toolbar">
+            <p class="results-count"><strong>6 opções</strong> · 1 anúncio real + 5 exemplos</p>
+            <label class="sort-control">
+              Ordenar por
+              <span class="select-wrap">
+                <select class="select" id="ordenar" aria-label="Ordenar resultados">
+                  <option>Mais relevantes</option>
+                  <option>Menor preço</option>
+                  <option>Maior preço</option>
+                  <option>Maior área</option>
+                </select>
+              </span>
+            </label>
+          </div>
+
+          <div class="cards-grid cards-grid--2">
+            <!-- Anúncio real -->
+            <article class="prop-card">
+              <div class="prop-media">
+                <img src="assets/fotos/fachada.jpg" width="1080" height="1080" alt="Fachada do Ed. Residencial Vitória, na Tv. Humaitá, Pedreira">
+                <span class="chip-accent"><span class="dot"></span>Anúncio real</span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Tv. Humaitá · Pedreira, Belém/PA</p>
+                <h3 class="prop-title"><a href="imovel.html">Ed. Residencial Vitória: 3 quartos com suíte</a></h3>
+                <ul class="prop-specs"><li>86 m²</li><li>3 quartos (1 suíte)</li><li>2 vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price">
+                    <strong>R$ 4.800 <small>/mês</small></strong>
+                    <span>Condomínio e IPTU inclusos</span>
+                  </div>
+                  <a class="link-more" href="imovel.html">Ver imóvel
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Exemplos de vitrine -->
+            <article class="prop-card">
+              <div class="example-media">
+                <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
+                <span class="example-word" aria-hidden="true">Fênix</span>
+                <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Bairro · Belém/PA</p>
+                <h3 class="prop-title">Imóvel exemplo 02</h3>
+                <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
+                  <span class="example-note">Card de exemplo</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="prop-card">
+              <div class="example-media">
+                <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
+                <span class="example-word" aria-hidden="true">Fênix</span>
+                <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Bairro · Belém/PA</p>
+                <h3 class="prop-title">Imóvel exemplo 03</h3>
+                <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
+                  <span class="example-note">Card de exemplo</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="prop-card">
+              <div class="example-media">
+                <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
+                <span class="example-word" aria-hidden="true">Fênix</span>
+                <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Bairro · Belém/PA</p>
+                <h3 class="prop-title">Imóvel exemplo 04</h3>
+                <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
+                  <span class="example-note">Card de exemplo</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="prop-card">
+              <div class="example-media">
+                <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
+                <span class="example-word" aria-hidden="true">Fênix</span>
+                <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Bairro · Belém/PA</p>
+                <h3 class="prop-title">Imóvel exemplo 05</h3>
+                <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
+                  <span class="example-note">Card de exemplo</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="prop-card">
+              <div class="example-media">
+                <span class="chip-light"><span class="dot"></span>Imóvel exemplo</span>
+                <span class="example-word" aria-hidden="true">Fênix</span>
+                <span class="example-label"><span>Fênix Imobiliária</span><em>Seu próximo endereço</em></span>
+              </div>
+              <div class="prop-body">
+                <p class="prop-loc">Bairro · Belém/PA</p>
+                <h3 class="prop-title">Imóvel exemplo 06</h3>
+                <ul class="prop-specs"><li>— m²</li><li>— quartos</li><li>— vagas</li></ul>
+                <div class="prop-foot">
+                  <div class="prop-price prop-price--pending"><strong>Preço sob consulta</strong></div>
+                  <span class="example-note">Card de exemplo</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <nav class="pagination" aria-label="Paginação dos resultados">
+            <span class="page-link page-link--disabled" aria-disabled="true">← Anterior</span>
+            <a class="page-link" href="busca.html#resultados" aria-current="page" aria-label="Página 1">1</a>
+            <a class="page-link" href="busca.html?pagina=2#resultados" aria-label="Página 2">2</a>
+            <a class="page-link" href="busca.html?pagina=3#resultados" aria-label="Página 3">3</a>
+            <a class="page-link" href="busca.html?pagina=2#resultados">Próxima →</a>
+          </nav>
+        </div>
+
+        <!-- MAPA -->
+        <aside class="map-side" aria-label="Mapa da região">
+          <div class="map-card">
+            <div class="map-head">
+              <div>
+                <p class="eyebrow">Mapa da região</p>
+                <h2>Belém/PA</h2>
+              </div>
+              <span class="tag-confirm">a confirmar</span>
+            </div>
+
+            <div class="map-art">
+              <svg viewBox="0 0 420 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo da região com o pin do Ed. Residencial Vitória na Pedreira">
+                <rect width="420" height="430" fill="#EDE5D8"/>
+                <path d="M0 358 C74 338 138 366 206 360 C280 353 332 330 420 344 L420 430 L0 430 Z" fill="#E1D6C5"/>
+                <g fill="#E5DCCD" stroke="#D5C8B5" stroke-width="1">
+                  <rect x="18" y="18" width="84" height="60" rx="3"/>
+                  <rect x="114" y="14" width="84" height="42" rx="3"/>
+                  <rect x="212" y="20" width="74" height="58" rx="3"/>
+                  <rect x="300" y="16" width="102" height="46" rx="3"/>
+                  <rect x="20" y="108" width="58" height="76" rx="3"/>
+                  <rect x="90" y="100" width="86" height="52" rx="3"/>
+                  <rect x="192" y="96" width="78" height="62" rx="3"/>
+                  <rect x="286" y="82" width="46" height="80" rx="3"/>
+                  <rect x="20" y="226" width="78" height="58" rx="3"/>
+                  <rect x="112" y="214" width="88" height="76" rx="3"/>
+                  <rect x="216" y="208" width="70" height="68" rx="3"/>
+                  <rect x="34" y="300" width="80" height="42" rx="3"/>
+                  <rect x="128" y="304" width="72" height="38" rx="3"/>
+                  <rect x="244" y="292" width="82" height="44" rx="3"/>
+                </g>
+                <rect x="316" y="176" width="82" height="100" rx="14" fill="#D8E0E6" stroke="#BFCCD6" stroke-width="1"/>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M-10 88 C72 78 150 96 228 86 C300 78 354 64 430 72" stroke="#CBBDA8" stroke-width="18"/>
+                  <path d="M-10 88 C72 78 150 96 228 86 C300 78 354 64 430 72" stroke="#FBF8F2" stroke-width="14"/>
+                  <path d="M-10 190 C70 178 132 204 218 186 C300 168 354 178 432 164" stroke="#CBBDA8" stroke-width="20"/>
+                  <path d="M-10 190 C70 178 132 204 218 186 C300 168 354 178 432 164" stroke="#FBF8F2" stroke-width="16"/>
+                  <path d="M-10 286 C84 270 156 300 236 282 C310 266 370 278 432 262" stroke="#CBBDA8" stroke-width="16"/>
+                  <path d="M-10 286 C84 270 156 300 236 282 C310 266 370 278 432 262" stroke="#FBF8F2" stroke-width="12"/>
+                  <path d="M104 0 C96 72 114 128 102 196 C92 260 110 320 102 430" stroke="#CBBDA8" stroke-width="15"/>
+                  <path d="M104 0 C96 72 114 128 102 196 C92 260 110 320 102 430" stroke="#FBF8F2" stroke-width="11"/>
+                  <path d="M298 0 C286 68 310 132 296 194 C284 252 302 316 292 430" stroke="#CBBDA8" stroke-width="15"/>
+                  <path d="M298 0 C286 68 310 132 296 194 C284 252 302 316 292 430" stroke="#FBF8F2" stroke-width="11"/>
+                </g>
+                <text x="24" y="92" class="map-street-label">RUA EXEMPLO A</text>
+                <text x="246" y="166" class="map-street-label">RUA EXEMPLO B</text>
+                <text x="22" y="292" class="map-street-label">RUA EXEMPLO C</text>
+                <text x="22" y="200" class="map-street-label">TV. HUMAITÁ</text>
+                <g>
+                  <circle cx="60" cy="242" r="8" fill="#FFFDF9" stroke="#0C3C6C" stroke-width="1.6"/>
+                  <circle cx="60" cy="242" r="2.6" fill="#0C3C6C"/>
+                  <circle cx="350" cy="118" r="8" fill="#FFFDF9" stroke="#0C3C6C" stroke-width="1.6"/>
+                  <circle cx="350" cy="118" r="2.6" fill="#0C3C6C"/>
+                </g>
+                <ellipse cx="228" cy="190" rx="16" ry="5" fill="#002448" opacity=".18"/>
+                <g transform="translate(228 176)">
+                  <circle r="26" fill="#DB8421" opacity=".16"/>
+                  <path d="M0 12 C-3 7 -16 -5 -16 -19 A16 16 0 1 1 16 -19 C16 -5 3 7 0 12Z" fill="#DB8421" stroke="#FFFDF9" stroke-width="2.5"/>
+                  <circle cy="-19" r="5.5" fill="#002448"/>
+                </g>
+                <g transform="translate(240 206)">
+                  <rect width="154" height="44" rx="2" fill="#FFFDF9" stroke="#0C3C6C" stroke-width="1.2"/>
+                  <text x="11" y="18" class="map-pin-title">ED. RESIDENCIAL</text>
+                  <text x="11" y="32" class="map-pin-title">VITÓRIA</text>
+                </g>
+              </svg>
+              <span class="map-watermark">Mapa ilustrativo</span>
+              <span class="map-compass" aria-hidden="true">N</span>
+            </div>
+
+            <div class="map-foot">
+              <div class="map-pin-note">
+                <span class="map-pin-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Ed. Residencial Vitória</strong>
+                  <small>Tv. Humaitá · Pedreira, Belém/PA</small>
+                </div>
+              </div>
+              <p class="small">Os demais pontos do mapa são ilustrativos. Integração do mapa e localização exata: a confirmar.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Fênix Imobiliária — Início">
+            <img class="brand-logo" src="assets/logo-fenix.jpg" width="56" height="56" alt="Logotipo Fênix Imobiliária">
+            <span class="brand-text">
+              <strong>Fênix Imobiliária</strong>
+              <small>CRECI/PA J-871 · Belém/PA</small>
+            </span>
+          </a>
+          <p>Descomplicando bons negócios. Curadoria de imóveis de alto padrão para comprar ou alugar em Belém/PA.</p>
+          <a class="footer-social" href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.9" r="1" fill="currentColor"/></svg>
+            Instagram · @meuimovelfenix
+          </a>
+        </div>
+        <div class="footer-col">
+          <h3>Navegar</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="busca.html">Buscar imóveis</a></li>
+            <li><a href="imovel.html">Ed. Residencial Vitória</a></li>
+            <li><a href="anunciar.html">Anunciar seu imóvel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Bairros em Belém</h3>
+          <ul class="footer-links-2">
+            <li><a href="busca.html?bairro=umarizal">Umarizal</a></li>
+            <li><a href="busca.html?bairro=nazare">Nazaré</a></li>
+            <li><a href="busca.html?bairro=batista-campos">Batista Campos</a></li>
+            <li><a href="busca.html?bairro=reduto">Reduto</a></li>
+            <li><a href="busca.html?bairro=pedreira">Pedreira</a></li>
+            <li><a href="busca.html?bairro=marco">Marco</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <ul class="footer-contact">
+            <li>
+              <span>Telefone / WhatsApp</span>
+              <span class="footer-value"><strong>(91) 00000-0000</strong> <span class="tag-confirm tag-confirm--light">a confirmar</span></span>
+            </li>
+            <li><span>E-mail</span><strong>a confirmar</strong></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/meuimovelfenix/" target="_blank" rel="noopener">@meuimovelfenix ↗</a></li>
+            <li><span>Registro</span><strong>CRECI/PA J-871</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Fênix Imobiliária · Belém/PA · CRECI/PA J-871</span>
+      <span>Descomplicando bons negócios.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
